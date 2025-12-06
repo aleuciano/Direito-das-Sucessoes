@@ -1,0 +1,1918 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Jurídico: Direito das Sucessões (Completo)</title>
+    <style>
+        :root {
+            /* Cores alteradas para um tema "Jurídico" (Azul marinho e dourado) */
+            --primary: #2c3e50; /* Azul Sobrio */
+            --primary-dark: #1a252f;
+            --secondary: #eceff1;
+            --accent: #f39c12; /* Dourado/Laranja para destaque */
+            --text: #37474f;
+            --white: #ffffff;
+            --success: #27ae60;
+            --danger: #c0392b;
+            --warning: #d35400;
+            --border-radius: 12px;
+            --shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        * { box-sizing: border-box; font-family: 'Segoe UI', 'Roboto', Helvetica, Arial, sans-serif; }
+        
+        body {
+            background-color: #cfd8dc; /* Fundo ligeiramente mais escuro */
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+            color: var(--text);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+            background: var(--white);
+            margin: 20px;
+            padding: 30px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            min-height: 85vh;
+        }
+
+        /* Header */
+        header {
+            border-bottom: 2px solid var(--secondary);
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        h1 { 
+            margin: 0; 
+            font-size: 1.6rem; 
+            color: var(--primary); 
+            display: flex; 
+            align-items: center; 
+            gap: 12px; 
+        }
+        h1 span { font-size: 2.2rem; }
+
+        .stats-bar {
+            display: flex;
+            gap: 15px;
+            font-size: 0.95rem;
+            color: var(--primary-dark);
+            font-weight: 600;
+            background: var(--secondary);
+            padding: 8px 16px;
+            border-radius: 20px;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            width: 100%;
+            height: 10px;
+            background-color: #b0bec5;
+            border-radius: 5px;
+            margin-bottom: 25px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent), #f1c40f);
+            width: 0%;
+            transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Screens */
+        .screen { display: none; animation: fadeIn 0.5s ease; }
+        .screen.active { display: block; }
+
+        /* Start Screen Filters */
+        .intro-box {
+            background: #e3f2fd; /* Azul claro */
+            padding: 25px; 
+            border-radius: var(--border-radius); 
+            margin-bottom: 25px; 
+            border-left: 6px solid var(--primary);
+        }
+
+        .filters {
+            background: #fafafa;
+            padding: 25px;
+            border-radius: var(--border-radius);
+            margin-bottom: 25px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            border: 1px solid #eee;
+        }
+
+        .form-group { display: flex; flex-direction: column; }
+        label { margin-bottom: 8px; font-weight: 600; color: var(--text); font-size: 0.9rem; }
+        select, input[type="text"] {
+            padding: 12px;
+            border: 1px solid #cfd8dc;
+            border-radius: 8px;
+            font-size: 1rem;
+            background: #fff;
+            transition: border 0.3s;
+        }
+        select:focus, input:focus { border-color: var(--primary); outline: none; }
+        
+        .checkbox-group { display: flex; align-items: center; gap: 10px; margin-top: 8px; cursor: pointer;}
+        input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--primary); cursor: pointer;}
+
+        /* Question Card */
+        .question-card {
+            background: #fff;
+            padding: 5px;
+        }
+
+        .question-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .badges { display: flex; gap: 8px; flex-wrap: wrap;}
+        .badge {
+            padding: 5px 12px;
+            border-radius: 15px;
+            color: white;
+            font-weight: 600;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .badge.fácil { background-color: var(--success); }
+        .badge.médio { background-color: var(--accent); color: #fff; }
+        .badge.difícil { background-color: var(--danger); }
+        .badge.id { background-color: #78909c; }
+        .badge.tema { background-color: var(--primary); font-weight: normal; text-transform: none; font-size: 0.8rem; }
+
+        .bookmark-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.8rem;
+            color: #bdbdbd;
+            transition: color 0.2s, transform 0.2s;
+            line-height: 1;
+        }
+        .bookmark-btn.active { color: var(--accent); text-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .bookmark-btn:hover { transform: scale(1.1); }
+
+        .question-text {
+            font-size: 1.25rem;
+            font-weight: 500;
+            margin-bottom: 30px;
+            line-height: 1.6;
+            color: #2c3e50;
+        }
+
+        .options-grid {
+            display: grid;
+            gap: 15px;
+        }
+
+        .option-btn {
+            background: #fff;
+            border: 2px solid #eceff1;
+            padding: 16px 20px;
+            border-radius: 12px;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 1rem;
+            position: relative;
+            color: var(--text);
+            line-height: 1.4;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            border-color: var(--primary);
+            background-color: #e3f2fd;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+        }
+
+        .option-btn.correct {
+            border-color: var(--success);
+            background-color: #e8f5e9;
+            color: #1b5e20;
+            font-weight: 600;
+        }
+        .option-btn.correct::after {
+            content: "✓";
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.4rem;
+        }
+
+        .option-btn.wrong {
+            border-color: var(--danger);
+            background-color: #ffebee;
+            color: #b71c1c;
+            opacity: 0.9;
+        }
+        .option-btn.wrong::after {
+            content: "✕";
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.4rem;
+        }
+
+        .option-btn:disabled { cursor: default; }
+
+        /* Feedback Section */
+        .feedback-box {
+            margin-top: 30px;
+            padding: 25px;
+            border-radius: var(--border-radius);
+            background-color: #f8f9fa;
+            border-left: 6px solid var(--accent);
+            display: none;
+            animation: slideDown 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .feedback-box.visible { display: block; }
+        
+        .feedback-header { 
+            font-weight: 700; 
+            font-size: 1.1rem; 
+            color: var(--primary); 
+            margin-bottom: 10px; 
+            display: flex; 
+            align-items: center; 
+            gap: 10px;
+        }
+        .feedback-text { line-height: 1.6; color: #455a64; font-size: 1rem; }
+        .source-ref { 
+            margin-top: 15px; 
+            padding-top: 12px; 
+            border-top: 1px solid rgba(0,0,0,0.05); 
+            font-size: 0.85rem; 
+            color: #78909c; 
+            font-style: italic;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Controls */
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #eceff1;
+        }
+
+        .btn {
+            padding: 14px 30px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .btn-primary { 
+            background-color: var(--primary); 
+            color: white; 
+            box-shadow: 0 4px 0 var(--primary-dark); 
+        }
+        .btn-primary:active { box-shadow: 0 2px 0 var(--primary-dark); transform: translateY(2px); }
+        .btn-primary:hover { background-color: #34495e; }
+        
+        .btn-secondary { 
+            background-color: #90a4ae; 
+            color: white; 
+            box-shadow: 0 4px 0 #607d8b; 
+        }
+        .btn-secondary:active { box-shadow: 0 2px 0 #607d8b; transform: translateY(2px); }
+        .btn-secondary:hover { background-color: #b0bec5; }
+
+        .btn:disabled { 
+            background-color: #cfd8dc; 
+            color: #90a4ae; 
+            box-shadow: none; 
+            cursor: not-allowed; 
+            transform: none; 
+        }
+
+        /* Result Screen */
+        .result-screen { text-align: center; padding: 20px 0; }
+        .score-display {
+            font-size: 5rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin: 20px 0;
+            text-shadow: 2px 2px 0px #eceff1;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 20px;
+            margin: 40px 0;
+        }
+        .stat-card {
+            background: #fafafa;
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid #eee;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+        }
+        .stat-val { font-size: 1.8rem; font-weight: bold; color: var(--text); margin-bottom: 5px; }
+        .stat-label { font-size: 0.9rem; color: #78909c; text-transform: uppercase; font-weight: 600; letter-spacing: 0.5px;}
+
+        /* Footer */
+        .app-footer {
+            margin-top: auto;
+            text-align: center;
+            padding-top: 25px;
+            border-top: 1px solid #eceff1;
+            color: #90a4ae;
+            font-size: 0.85rem;
+        }
+
+        /* Animations */
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes slideDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .container { padding: 20px; margin: 10px; width: 95%; }
+            h1 { font-size: 1.3rem; }
+            h1 span { font-size: 1.8rem; }
+            .option-btn { padding: 14px; font-size: 0.95rem; }
+            .controls { flex-direction: column-reverse; gap: 15px; }
+            .btn { width: 100%; }
+            .badges { justify-content: center; }
+            .question-meta { flex-direction: column-reverse; gap: 15px; align-items: flex-end; }
+            .question-meta .badges { align-self: flex-start; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1><span>⚖️</span> Direito Civil <small style="font-size: 0.9rem; color: #78909c; font-weight: normal; margin-left: 10px; margin-top: 5px; display: block;">Direito das Sucessões (Quiz Completo - 70 Questões)</small></h1>
+        <div class="stats-bar" id="topStats" style="display:none;">
+            <span>Questão: <b id="qCount">1/70</b></span>
+            <span>Acertos: <b id="scoreDisplay">0</b></span>
+        </div>
+    </header>
+
+    <div id="startScreen" class="screen active">
+        <div class="intro-box">
+            <h3 style="margin-top:0; color: var(--primary);">Bem-vindo ao Quiz Completo de Direito das Sucessões</h3>
+            <p>Este quiz expandido contém <strong>70 questões</strong> para revisão aprofundada dos principais institutos do Direito Sucessório brasileiro, com base no Código Civil de 2002 e na doutrina.</p>
+            <p>Os temas abrangidos incluem:</p>
+            <ul style="padding-left: 20px; color: #455a64; line-height: 1.6; columns: 2; -webkit-columns: 2; -moz-columns: 2;">
+                <li>Teoria Geral da Sucessão</li>
+                <li>Sucessão Legítima (Ordem de Vocação)</li>
+                <li>Sucessão Testamentária (Tipos, Legados)</li>
+                <li>Inventário e Partilha (Procedimento)</li>
+                <li>Herança Jacente e Vacante</li>
+                <li>Excluídos da Sucessão (Indignidade/Deserdação)</li>
+            </ul>
+        </div>
+        
+        <div class="filters">
+            <div class="form-group">
+                <label for="filterDifficulty">Filtrar por Dificuldade</label>
+                <select id="filterDifficulty">
+                    <option value="all">Todas as dificuldades</option>
+                    <option value="fácil">Fácil</option>
+                    <option value="médio">Médio</option>
+                    <option value="difícil">Difícil</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="filterSearch">Filtrar por Tópico (Palavra-chave)</label>
+                <input type="text" id="filterSearch" placeholder="Ex: legítima, testamento, inventário, indignidade...">
+            </div>
+            <div class="form-group">
+                <label>Configurações</label>
+                <div class="checkbox-group">
+                    <input type="checkbox" id="shuffleQuestions" checked> <label for="shuffleQuestions">Embaralhar Ordem das Questões</label>
+                </div>
+                <div class="checkbox-group">
+                    <input type="checkbox" id="shuffleOptions" checked> <label for="shuffleOptions">Embaralhar Alternativas</label>
+                </div>
+            </div>
+        </div>
+
+        <button class="btn btn-primary" onclick="startQuiz()" style="width: 100%; padding: 18px; font-size: 1.1rem;">INICIAR ESTUDO COMPLETO</button>
+        <p style="text-align: center; margin-top: 15px; color: #90a4ae; font-size: 0.9rem;">Total disponível: <span id="totalQuestionsCount">0</span> questões</p>
+    </div>
+
+    <div id="quizScreen" class="screen">
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+        <div class="question-card">
+            <div class="question-meta">
+                <div class="badges">
+                    <span class="badge id" id="qId">Q01</span>
+                    <span class="badge" id="qDifficulty">Fácil</span>
+                    <span class="badge tema" id="qTheme">Tema</span>
+                </div>
+                <button class="bookmark-btn" id="bookmarkBtn" onclick="toggleBookmark()" title="Salvar para revisão">☆</button>
+            </div>
+            
+            <div class="question-text" id="qText">Carregando pergunta...</div>
+            
+            <div class="options-grid" id="optionsContainer">
+                </div>
+        </div>
+
+        <div class="feedback-box" id="feedbackArea">
+            <div class="feedback-header"><span style="font-size: 1.5rem">💡</span> Gabarito e Fundamentação</div>
+            <p class="feedback-text" id="feedbackText">Texto da justificativa...</p>
+            <div class="source-ref">
+                <span>📖</span> <span id="feedbackSource">Fonte: Código Civil</span>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button class="btn btn-secondary" onclick="quitQuiz()">Sair</button>
+            <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()" disabled>Próxima ➔</button>
+        </div>
+    </div>
+
+    <div id="resultScreen" class="screen result-screen">
+        <h2 style="color: var(--primary);">Revisão Finalizada!</h2>
+        <div class="score-display" id="finalScore">0%</div>
+        <p style="color: #546e7a;">Confira seu desempenho</p>
+        
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-val" id="resCorrect" style="color: var(--success);">0</div>
+                <div class="stat-label">Acertos</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-val" id="resWrong" style="color: var(--danger);">0</div>
+                <div class="stat-label">Erros</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-val" id="resBookmarked" style="color: var(--accent);">0</div>
+                <div class="stat-label">Para Revisar Depois</div>
+            </div>
+        </div>
+
+        <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+            <button class="btn btn-secondary" style="background-color: #546e7a;" onclick="generatePerformanceReport()">📊 Relatório Detalhado</button>
+            <button class="btn btn-primary" onclick="location.reload()">🔄 Reiniciar Quiz</button>
+        </div>
+        
+        <div style="margin-top: 30px; text-align: left; font-size: 0.85rem; color: #90a4ae; border-top: 1px solid #eee; padding-top: 15px;">
+            <p><strong>Nota:</strong> Este quiz é uma ferramenta de apoio educacional baseada no Código Civil Brasileiro. Consulte sempre a legislação atualizada e a doutrina recomendada pelo seu professor.</p>
+        </div>
+    </div>
+
+    <div class="app-footer">
+        © 2023 Estudos de Direito Civil - Sucessões
+    </div>
+</div>
+
+<script>
+/**
+ * BANCO DE QUESTÕES - DIREITO DAS SUCESSÕES (CIVIL)
+ * Baseado no Código Civil Brasileiro de 2002 e Doutrina.
+ * Total: 70 questões.
+ */
+const QUESTIONS_DB = [
+    // --- QUESTÕES ORIGINAIS (1-20) ---
+    {
+        id: "SUC01",
+        tema: "Teoria Geral",
+        enunciado: "Pelo princípio da 'Saisine' (Droit de Saisine), adotado pelo Código Civil brasileiro, em que momento a herança se transmite aos herdeiros legítimos e testamentários?",
+        alternativas: [
+            "A) No momento da partilha dos bens.",
+            "B) Imediatamente, no momento da abertura da sucessão (morte do autor).",
+            "C) Apenas após a aceitação formal da herança pelo herdeiro.",
+            "D) No momento em que o inventariante é nomeado e presta compromisso."
+        ],
+        correta: 1,
+        dificuldade: "fácil",
+        justificativa: "O Princípio de Saisine determina que a transmissão da herança ocorre de forma automática e imediata aos herdeiros no exato instante da morte (abertura da sucessão), independentemente de qualquer ato dos herdeiros.",
+        sourcePages: ["CC/02, Art. 1.784"],
+        sourceExcerpt: "Aberta a sucessão, a herança transmite-se, desde logo, aos herdeiros legítimos e testamentários."
+    },
+    {
+        id: "SUC02",
+        tema: "Teoria Geral",
+        enunciado: "Se dois indivíduos, reciprocamente herdeiros (ex: pai e filho), falecem no mesmo desastre e não é possível averiguar qual deles morreu primeiro, aplica-se o instituto da comoriência. Qual a consequência jurídica imediata?",
+        alternativas: [
+            "A) Presume-se que o mais velho morreu antes do mais novo.",
+            "B) A herança de ambos será destinada ao Município.",
+            "C) Presume-se que morreram simultaneamente, não havendo transmissão sucessória entre eles.",
+            "D) Presume-se que o homem morreu antes da mulher, se casados."
+        ],
+        correta: 2,
+        dificuldade: "médio",
+        justificativa: "Na comoriência (morte simultânea presumida), não há tempo hábil para que um herde do outro. Portanto, não há transferência de direitos sucessórios entre os comorientes; cada um sucede aos seus próprios herdeiros como se o outro não existisse.",
+        sourcePages: ["CC/02, Art. 8º"],
+        sourceExcerpt: "Se dois ou mais indivíduos falecerem na mesma ocasião, não se podendo averiguar se algum dos comorientes precedeu aos outros, presumir-se-ão simultaneamente mortos."
+    },
+    {
+        id: "SUC03",
+        tema: "Teoria Geral",
+        enunciado: "Onde se dá a abertura da sucessão e qual é o foro competente para o processo de inventário, em regra?",
+        alternativas: [
+            "A) No local da morte do autor da herança.",
+            "B) No domicílio da maioria dos herdeiros.",
+            "C) No lugar onde se encontram a maioria dos bens do falecido.",
+            "D) No lugar do último domicílio do falecido."
+        ],
+        correta: 3,
+        dificuldade: "fácil",
+        justificativa: "A sucessão abre-se no lugar do último domicílio do falecido, e este é o foro competente para o processamento do inventário, ainda que o óbito tenha ocorrido em outro local (ex: no exterior ou em viagem).",
+        sourcePages: ["CC/02, Art. 1.785"],
+        sourceExcerpt: "A sucessão abre-se no lugar do último domicílio do falecido."
+    },
+     {
+        id: "SUC04",
+        tema: "Teoria Geral",
+        enunciado: "Sobre a aceitação da herança, é correto afirmar que:",
+        alternativas: [
+            "A) Pode ser parcial, aceitando os bens e rejeitando as dívidas.",
+            "B) Deve ser sempre expressa, por escritura pública.",
+            "C) É irrevogável, assim como a renúncia.",
+            "D) Pode ser feita sob condição (ex: 'aceito se o valor for superior a X')."
+        ],
+        correta: 2,
+        dificuldade: "médio",
+        justificativa: "Tanto a aceitação quanto a renúncia da herança são atos irrevogáveis. Uma vez aceita (expressa ou tacitamente) ou renunciada, não se pode voltar atrás. Além disso, não se admite aceitação parcial ou sob condição.",
+        sourcePages: ["CC/02, Art. 1.812 e Art. 1.808"],
+        sourceExcerpt: "São irrevogáveis os atos de aceitação ou de renúncia da herança."
+    },
+    {
+        id: "SUC05",
+        tema: "Sucessão Legítima",
+        enunciado: "Quem são os herdeiros necessários, que não podem ser excluídos da sucessão por simples vontade do testador (salvo deserdação)?",
+        alternativas: [
+            "A) Apenas os descendentes (filhos, netos).",
+            "B) Os descendentes, os ascendentes e o cônjuge.",
+            "C) Os descendentes e os irmãos.",
+            "D) Apenas o cônjuge e os filhos."
+        ],
+        correta: 1,
+        dificuldade: "fácil",
+        justificativa: "O Código Civil define expressamente como herdeiros necessários os descendentes, os ascendentes e o cônjuge. Eles têm direito à 'legítima', que corresponde a 50% do patrimônio do falecido.",
+        sourcePages: ["CC/02, Art. 1.845"],
+        sourceExcerpt: "São herdeiros necessários os descendentes, os ascendentes e o cônjuge."
+    },
+    {
+        id: "SUC06",
+        tema: "Sucessão Legítima",
+        enunciado: "João falece, solteiro, sem deixar filhos ou pais vivos. Deixa apenas dois irmãos: Mário (irmão germano, filho do mesmo pai e mesma mãe de João) e Pedro (irmão unilateral, apenas por parte de pai). Como será dividida a herança?",
+        alternativas: [
+            "A) A herança será dividida igualmente entre Mário e Pedro (50% para cada).",
+            "B) Mário receberá toda a herança, pois irmãos unilaterais não herdam.",
+            "C) Mário receberá o dobro do que Pedro receber (Mário 2/3, Pedro 1/3).",
+            "D) Pedro receberá o dobro de Mário, por ser o caçula."
+        ],
+        correta: 2,
+        dificuldade: "médio",
+        justificativa: "Na sucessão colateral, concorrendo irmãos germanos (bilaterais) com irmãos unilaterais, cada irmão unilateral herda metade do que cada irmão germano herdar. Portanto, a divisão é de 2 partes para Mário e 1 para Pedro.",
+        sourcePages: ["CC/02, Art. 1.841"],
+        sourceExcerpt: "Concorrendo à herança do falecido irmãos bilaterais com irmãos unilaterais, cada um destes herdará metade do que cada um daqueles herdar."
+    },
+    {
+        id: "SUC07",
+        tema: "Sucessão Legítima",
+        enunciado: "O que é o 'Direito de Representação' na sucessão legítima?",
+        alternativas: [
+            "A) O direito do advogado de representar o herdeiro no inventário.",
+            "B) O direito de um herdeiro vender sua parte na herança (cessão de direitos).",
+            "C) O chamamento de parentes do falecido para suceder em lugar de herdeiro que morreu antes do autor da herança (pré-morto).",
+            "D) O direito do cônjuge de representar os filhos menores."
+        ],
+        correta: 2,
+        dificuldade: "fácil",
+        justificativa: "O direito de representação ocorre quando a lei chama certos parentes do falecido para suceder em todos os direitos que ele sucederia se fosse vivo. Aplica-se principalmente na linha reta descendente (neto representa o filho pré-morto).",
+        sourcePages: ["CC/02, Art. 1.851"],
+        sourceExcerpt: "Dá-se o direito de representação, quando a lei chama certos parentes do falecido a suceder em todos os direitos, em que ele sucederia, se vivo fosse."
+    },
+    {
+        id: "SUC08",
+        tema: "Sucessão Legítima",
+        enunciado: "Antônio morre deixando dois filhos vivos, Beto e Carlos, e dois netos, Daniel e Eduardo (filhos de um terceiro filho seu, Fábio, que já era falecido antes de Antônio). Como a herança será partilhada?",
+        alternativas: [
+            "A) 1/3 para Beto, 1/3 para Carlos, 1/6 para Daniel e 1/6 para Eduardo.",
+            "B) A herança será dividida igualmente por cabeça entre os quatro descendentes (25% cada).",
+            "C) Apenas Beto e Carlos herdam, pois são os parentes mais próximos.",
+            "D) Beto e Carlos recebem 40% cada, e os netos 10% cada."
+        ],
+        correta: 0,
+        dificuldade: "médio",
+        justificativa: "Beto e Carlos herdam por cabeça (direito próprio). Daniel e Eduardo herdam por estirpe (direito de representação) a quota que caberia ao pai pré-morto, Fábio. A quota de Fábio (1/3) é dividida entre seus dois filhos (1/6 para cada).",
+        sourcePages: ["CC/02, Art. 1.854 e 1.835"],
+        sourceExcerpt: "Os representantes só herdam, como tais, o que herdaria o representado, se vivo fosse. / Na linha descendente, os filhos sucedem por cabeça, e os outros descendentes, por cabeça ou por estirpe..."
+    },
+    {
+        id: "SUC09",
+        tema: "Sucessão Legítima",
+        enunciado: "Em qual regime de bens o cônjuge sobrevivente NÃO concorrerá com os descendentes do falecido na sucessão legítima, se o autor da herança deixou bens particulares?",
+        alternativas: [
+            "A) Comunhão parcial de bens.",
+            "B) Separação convencional de bens.",
+            "C) Participação final nos aquestos.",
+            "D) Comunhão universal de bens."
+        ],
+        correta: 3,
+        dificuldade: "difícil",
+        justificativa: "No regime da comunhão universal, o cônjuge já é meeiro de absolutamente tudo (tem direito à metade do patrimônio total). Por isso, a lei entende que ele não precisa herdar em concorrência com os descendentes, pois sua meação já está garantida sobre o todo.",
+        sourcePages: ["CC/02, Art. 1.829, I"],
+        sourceExcerpt: "A sucessão legítima defere-se na ordem seguinte: I - aos descendentes, em concorrência com o cônjuge sobrevivente, salvo se casado este com o falecido no regime da comunhão universal..."
+    },
+    {
+        id: "SUC10",
+        tema: "Sucessão Legítima",
+        enunciado: "A respeito da sucessão dos companheiros (União Estável), após o julgamento dos Recursos Extraordinários 646.721 e 878.694 pelo STF, qual é o entendimento atual?",
+        alternativas: [
+            "A) Aplica-se o Art. 1.790 do Código Civil, que diferencia companheiro de cônjuge.",
+            "B) O companheiro só herda se não houver parentes sucessíveis até o quarto grau.",
+            "C) Foi declarada a inconstitucionalidade da distinção de regimes sucessórios entre cônjuges e companheiros, aplicando-se ao companheiro o mesmo regime do Art. 1.829 (do cônjuge).",
+            "D) O companheiro não é considerado herdeiro necessário."
+        ],
+        correta: 2,
+        dificuldade: "difícil",
+        justificativa: "O STF declarou inconstitucional o Art. 1.790 do CC, que tratava a sucessão do companheiro de forma diferente e inferior à do cônjuge. Atualmente, aplica-se à união estável as mesmas regras sucessórias do casamento (Art. 1.829).",
+        sourcePages: ["Jurisprudência STF (Tema 809)"],
+        sourceExcerpt: "É inconstitucional a distinção de regimes sucessórios entre cônjuges e companheiros prevista no art. 1.790 do CC/2002..."
+    },
+    {
+        id: "SUC11",
+        tema: "Sucessão Testamentária",
+        enunciado: "Uma pessoa que possui herdeiros necessários (ex: filhos) deseja fazer um testamento. Qual o limite máximo do seu patrimônio que ela pode dispor livremente em testamento?",
+        alternativas: [
+            "A) 100% do patrimônio.",
+            "B) 25% do patrimônio.",
+            "C) 50% do patrimônio (a parte disponível).",
+            "D) Não há limite, desde que justificado."
+        ],
+        correta: 2,
+        dificuldade: "fácil",
+        justificativa: "Havendo herdeiros necessários, o testador só pode dispor da metade da herança (parte disponível). A outra metade (a legítima) é garantida por lei aos herdeiros necessários.",
+        sourcePages: ["CC/02, Art. 1.789 e Art. 1.846"],
+        sourceExcerpt: "Havendo herdeiros necessários, o testador só poderá dispor da metade da herança. / Pertence aos herdeiros necessários, de pleno direito, a metade dos bens da herança, constituindo a legítima."
+    },
+    {
+        id: "SUC12",
+        tema: "Sucessão Testamentária",
+        enunciado: "Para que um Testamento Hológrafo (particular, escrito de próprio punho) seja válido, qual dos requisitos abaixo NÃO é obrigatório?",
+        alternativas: [
+            "A) Ser escrito totalmente e assinado pelo testador.",
+            "B) Conter a data (dia, mês e ano).",
+            "C) Ser registrado em cartório antes da morte do testador.",
+            "D) Ser lido e assinado na presença de, pelo menos, três testemunhas."
+        ],
+        correta: 2,
+        dificuldade: "médio",
+        justificativa: "O testamento hológrafo/particular não exige registro prévio em cartório para sua existência ou validade inicial. Ele deve ser escrito e assinado pelo testador, datado e lido perante três testemunhas. Após a morte, precisará ser confirmado judicialmente.",
+        sourcePages: ["CC/02, Art. 1.876"],
+        sourceExcerpt: "O testamento particular pode ser escrito de próprio punho... requisitos essenciais à sua validade que seja lido e assinado por quem o escreveu, na presença de pelo menos três testemunhas..."
+    },
+    {
+        id: "SUC13",
+        tema: "Sucessão Testamentária",
+        enunciado: "Qual é a diferença básica entre herdeiro testamentário e legatário?",
+        alternativas: [
+            "A) Não há diferença, são sinônimos.",
+            "B) O herdeiro sucede a título universal (uma fração do patrimônio), enquanto o legatário sucede a título singular (um bem certo e determinado).",
+            "C) O legatário é sempre parente, o herdeiro testamentário não.",
+            "D) O herdeiro responde pelas dívidas, o legatário nunca responde."
+        ],
+        correta: 1,
+        dificuldade: "fácil",
+        justificativa: "O herdeiro (legítimo ou testamentário) recebe uma quota-parte genérica do acervo (ex: 1/3 da herança). O legatário é beneficiado com um bem ou direito específico e determinado (ex: 'deixo meu carro placa ABC para Fulano').",
+        sourcePages: ["Doutrina de Sucessões"],
+        sourceExcerpt: "(Conceito doutrinário fundamental: Sucessão a título universal vs. título singular)."
+    },
+    {
+        id: "SUC14",
+        tema: "Sucessão Testamentária",
+        enunciado: "O que ocorre se o beneficiário de um legado (legatário) falecer antes do testador (pré-morto)?",
+        alternativas: [
+            "A) O legado se transmite aos herdeiros do legatário (direito de representação).",
+            "B) O legado caduca (fica sem efeito) e o bem volta a integrar o monte-mor para os herdeiros legítimos.",
+            "C) O testamento inteiro é anulado.",
+            "D) O juiz deve nomear outro legatário."
+        ],
+        correta: 1,
+        dificuldade: "médio",
+        justificativa: "Diferente da sucessão legítima, na sucessão testamentária NÃO há direito de representação. Se o legatário (ou herdeiro testamentário) morre antes do testador, a disposição caduca por falta de beneficiário, e o bem retorna à massa hereditária comum.",
+        sourcePages: ["CC/02, Art. 1.939, V"],
+        sourceExcerpt: "Caducará o legado: ... V - se o legatário falecer antes do testador."
+    },
+    {
+        id: "SUC15",
+        tema: "Sucessão Testamentária",
+        enunciado: "Sobre o Testamento Público, é INCORRETO afirmar:",
+        alternativas: [
+            "A) Deve ser escrito por tabelião ou seu substituto legal em livro de notas.",
+            "B) Exige a presença de duas testemunhas durante o ato.",
+            "C) É a única forma permitida para quem não sabe ou não pode ler (analfabetos).",
+            "D) Seu conteúdo só pode ser revelado após a morte do testador."
+        ],
+        correta: 3,
+        dificuldade: "médio",
+        justificativa: "Embora seja comum o sigilo até a morte, o testamento público, por definição, é um ato público. Qualquer pessoa pode pedir uma certidão do testamento no cartório mesmo com o testador vivo, pois o registro é público.",
+        sourcePages: ["CC/02, Art. 1.864 e Doutrina"],
+        sourceExcerpt: "São requisitos essenciais do testamento público: I - ser escrito por tabelião... II - lido em voz alta... perante duas testemunhas."
+    },
+    {
+        id: "SUC16",
+        tema: "Teoria Geral",
+        enunciado: "A renúncia à herança deve constar expressamente de:",
+        alternativas: [
+            "A) Instrumento particular com firma reconhecida.",
+            "B) Declaração verbal perante o juiz.",
+            "C) Instrumento público (escritura) ou termo judicial nos autos do inventário.",
+            "D) E-mail enviado aos demais herdeiros."
+        ],
+        correta: 2,
+        dificuldade: "fácil",
+        justificativa: "A renúncia é um ato solene. O Código Civil exige que ela seja feita por escritura pública (em cartório) ou tomada por termo nos autos do processo judicial de inventário.",
+        sourcePages: ["CC/02, Art. 1.806"],
+        sourceExcerpt: "A renúncia da herança deve constar expressamente de instrumento público ou termo judicial."
+    },
+    {
+        id: "SUC17",
+        tema: "Sucessão Legítima",
+        enunciado: "Na falta de descendentes, ascendentes e cônjuge/companheiro, quem são os próximos na ordem de vocação hereditária?",
+        alternativas: [
+            "A) O Estado (Município/DF).",
+            "B) Os colaterais até o 4º grau (irmãos, tios, sobrinhos, primos).",
+            "C) Os credores do falecido.",
+            "D) Os afilhados."
+        ],
+        correta: 1,
+        dificuldade: "fácil",
+        justificativa: "A quarta classe na ordem de vocação hereditária são os parentes colaterais até o quarto grau. A ordem de preferência entre eles é: irmãos, sobrinhos, tios, e por fim, primos/tios-avós/sobrinhos-netos.",
+        sourcePages: ["CC/02, Art. 1.829, IV e Art. 1.839"],
+        sourceExcerpt: "A sucessão legítima defere-se na ordem seguinte: ... IV - aos colaterais."
+    },
+    {
+        id: "SUC18",
+        tema: "Sucessão Testamentária",
+        enunciado: "A cláusula testamentária que proíbe o herdeiro de vender o bem herdado é chamada de:",
+        alternativas: [
+            "A) Cláusula de Incomunicabilidade.",
+            "B) Cláusula de Impenhorabilidade.",
+            "C) Cláusula de Inalienabilidade.",
+            "D) Cláusula de Fideicomisso."
+        ],
+        correta: 2,
+        dificuldade: "médio",
+        justificativa: "A cláusula de inalienabilidade retira o poder de disposição do bem pelo herdeiro, impedindo-o de vender, doar ou permutar o bem recebido.",
+        sourcePages: ["CC/02, Art. 1.911"],
+        sourceExcerpt: "A cláusula de inalienabilidade, imposta aos bens por ato de liberalidade, implica impenhorabilidade e incomunicabilidade."
+    },
+    {
+        id: "SUC19",
+        tema: "Sucessão Legítima",
+        enunciado: "Maria falece e deixa como únicos herdeiros seus avós paternos (João e Ana) e sua avó materna (Clara). Como a herança será dividida na linha ascendente?",
+        alternativas: [
+            "A) 1/3 para João, 1/3 para Ana e 1/3 para Clara (divisão por cabeça).",
+            "B) 50% para a linha paterna (dividido entre João e Ana) e 50% para a linha materna (tudo para Clara).",
+            "C) Tudo para a avó materna Clara, por ser mulher.",
+            "D) 100% para o avô paterno João, por ser o mais velho."
+        ],
+        correta: 1,
+        dificuldade: "difícil",
+        justificativa: "Na sucessão ascendente, não havendo pais, herdam os avós. Se houver igualdade em grau (todos são avós), a partilha é feita por LINHA, e não por cabeça. Metade vai para a linha paterna (25% João, 25% Ana) e metade para a linha materna (50% Clara).",
+        sourcePages: ["CC/02, Art. 1.836, § 2º"],
+        sourceExcerpt: "Havendo igualdade em grau e diversidade em linha, os ascendentes da linha paterna herdam a metade, cabendo a outra aos da linha materna."
+    },
+    {
+        id: "SUC20",
+        tema: "Teoria Geral",
+        enunciado: "Os bens sonegados no inventário são aqueles que deveriam ser descritos, mas foram ocultados. Qual a penalidade para o herdeiro que dolosamente sonega bens da herança?",
+        alternativas: [
+            "A) Paga uma multa de 20% sobre o valor do bem.",
+            "B) Perde o direito que teria sobre os bens sonegados.",
+            "C) É excluído totalmente da herança (deserdação automática).",
+            "D) Responde por crime de estelionato apenas."
+        ],
+        correta: 1,
+        dificuldade: "médio",
+        justificativa: "A pena de sonegados consiste na perda do direito que o herdeiro sonegador teria sobre o bem específico que ocultou. Se o sonegador for o inventariante, além da perda do direito, será removido do cargo.",
+        sourcePages: ["CC/02, Art. 1.992"],
+        sourceExcerpt: "O herdeiro que sonegar bens da herança, não os descrevendo no inventário quando estejam em seu poder... perderá o direito que sobre eles lhe cabia."
+    },
+
+    // --- NOVAS QUESTÕES (21-70) ---
+    // --- INVENTÁRIO E PARTILHA ---
+    {
+        id: "SUC21",
+        tema: "Inventário e Partilha",
+        enunciado: "Qual é o prazo legal, estipulado pelo Código de Processo Civil (CPC/2015), para a abertura do processo de inventário e partilha após o falecimento?",
+        alternativas: [
+            "A) 30 dias.",
+            "B) 60 dias (2 meses).",
+            "C) 90 dias.",
+            "D) 6 meses."
+        ],
+        correta: 1,
+        dificuldade: "fácil",
+        justificativa: "O CPC/2015 determina que o processo de inventário deve ser instaurado dentro de 2 meses (60 dias) a contar da abertura da sucessão, sob pena de multa fiscal (ITCMD).",
+        sourcePages: ["CPC/2015, Art. 611"],
+        sourceExcerpt: "O processo de inventário e de partilha deve ser instaurado dentro de 2 (dois) meses, a contar da abertura da sucessão..."
+    },
+    {
+        id: "SUC22",
+        tema: "Inventário e Partilha",
+        enunciado: "É possível realizar o inventário extrajudicial (em cartório de notas) quando:",
+        alternativas: [
+            "A) Existem herdeiros menores ou incapazes.",
+            "B) O falecido deixou testamento válido.",
+            "C) Todos os herdeiros são maiores, capazes e há consenso sobre a partilha, não havendo testamento (salvo autorização judicial).",
+            "D) Apenas se o valor dos bens for inferior a 100 salários mínimos."
+        ],
+        correta: 2,
+        dificuldade: "médio",
+        justificativa: "O inventário extrajudicial é permitido quando todos os interessados forem capazes e concordes, e não houver testamento (ou se houver, com prévia autorização judicial em alguns estados).",
+        sourcePages: ["CPC/2015, Art. 610, § 1º e § 2º"],
+        sourceExcerpt: "Havendo testamento ou interessado incapaz, proceder-se-á ao inventário judicial. ... § 1º Se todos forem capazes e concordes, o inventário e a partilha poderão ser feitos por escritura pública..."
+    },
+    {
+        id: "SUC23",
+        tema: "Inventário e Partilha",
+        enunciado: "Quem tem a legitimidade concorrente para requerer a abertura do inventário, além da pessoa que estiver na posse e administração do espólio?",
+        alternativas: [
+            "A) Apenas os filhos do falecido.",
+            "B) O cônjuge supérstite, os herdeiros, os legatários e o Ministério Público (se houver incapazes), entre outros.",
+            "C) O juiz de ofício em qualquer caso.",
+            "D) Somente credores com dívidas vencidas."
+        ],
+        correta: 1,
+        dificuldade: "fácil",
+        justificativa: "O CPC lista diversas pessoas com legitimidade concorrente: cônjuge/companheiro, herdeiros, legatários, testamenteiro, cessionários, credores, o MP (se houver incapazes) e a Fazenda Pública.",
+        sourcePages: ["CPC/2015, Art. 616"],
+        sourceExcerpt: "Têm, contudo, legitimidade concorrente: I - o cônjuge ou companheiro supérstite; II - o herdeiro; III - o legatário..."
+    },
+    {
+        id: "SUC24",
+        tema: "Inventário e Partilha",
+        enunciado: "Qual a principal função do inventariante no processo?",
+        alternativas: [
+            "A) Decidir sozinho como os bens serão divididos.",
+            "B) Representar o espólio ativa e passivamente, administrar os bens e velar por eles com a mesma diligência que teria com os seus próprios.",
+            "C) Vender todos os bens do falecido imediatamente para pagar dívidas.",
+            "D) Apenas pagar as custas processuais."
+        ],
+        correta: 1,
+        dificuldade: "fácil",
+        justificativa: "O inventariante é o administrador legal do acervo hereditário durante o processo. Cabe a ele representar o espólio, administrar os bens, prestar contas e conduzir o processo até a partilha.",
+        sourcePages: ["CPC/2015, Art. 618 e 619"],
+        sourceExcerpt: "Incumbe ao inventariante: I - representar o espólio ativa e passivamente... II - administrar o espólio..."
+    },
+    {
+        id: "SUC25",
+        tema: "Inventário e Partilha",
+        enunciado: "O que é a 'Colação' no processo de inventário?",
+        alternativas: [
+            "A) É o ato de colar selos nos bens para evitar extravio.",
+            "B) É o pagamento das dívidas do falecido.",
+            "C) É o ato pelo qual os herdeiros descendentes que receberam doações em vida do ascendente devem trazer o valor desses bens ao inventário para igualar as legítimas.",
+            "D) É a escolha dos bens que cada herdeiro vai receber."
+        ],
+        correta: 2,
+        dificuldade: "médio",
+        justificativa: "A colação visa igualar as legítimas dos herdeiros necessários. Quem recebeu doação em vida (adiantamento de legítima) deve conferir o valor no inventário para ser descontado da sua parte final.",
+        sourcePages: ["CC/02, Art. 2.002"],
+        sourceExcerpt: "Os descendentes que concorrerem à sucessão do ascendente comum são obrigados, para igualar as legítimas, a conferir o valor das doações que dele em vida receberam..."
+    },
+    {
+        id: "SUC26",
+        tema: "Inventário e Partilha",
+        enunciado: "Quais doações feitas em vida pelo autor da herança NÃO estão sujeitas à colação?",
+        alternativas: [
+            "A) Todas as doações devem ser colacionadas, sem exceção.",
+            "B) As doações de imóveis de alto valor.",
+            "C) As doações que o testador determinou saírem da sua 'parte disponível' ou as feitas para pagamento de serviços ou estudos (sem excesso).",
+            "D) As doações feitas a filhos menores de idade."
+        ],
+        correta: 2,
+        dificuldade: "médio",
+        justificativa: "Não precisam ser colacionadas as doações que o doador dispensou expressamente (saindo da parte disponível), os gastos ordinários com sustento, educação, saúde e vestuário, e as doações remuneratórias de serviços.",
+        sourcePages: ["CC/02, Art. 2.010 e 2.011"],
+        sourceExcerpt: "Não virão à colação os gastos ordinários... com educação, estudos, sustento, vestuário, tratamento nas enfermidades... / As doações remuneratórias de serviços feitos ao ascendente também não estão sujeitas a colação."
+    },
+    {
+        id: "SUC27",
+        tema: "Inventário e Partilha",
+        enunciado: "A 'Sobrepartilha' ocorre quando:",
+        alternativas: [
+            "A) Os herdeiros não concordam com a primeira partilha e pedem anulação.",
+            "B) Descobrem-se, após a partilha finalizada, bens que não foram inventariados (sonegados, litigiosos ou situados em lugar remoto).",
+            "C) O inventariante decide refazer a partilha por conta própria.",
+            "D) Um novo herdeiro aparece antes do fim do processo."
+        ],
+        correta: 1,
+        dificuldade: "médio",
+        justificativa: "A sobrepartilha é uma nova partilha, complementar à primeira, para dividir bens que, por algum motivo legal (sonegação, litígio, desconhecimento ou localização difícil), não foram incluídos no inventário original.",
+        sourcePages: ["CC/02, Art. 2.021 e 2.022"],
+        sourceExcerpt: "Quando parte da herança consistir em bens remotos do lugar do inventário, litigiosos, ou de liquidação morosa... / Ficam sujeitos a sobrepartilha os bens sonegados e quaisquer outros bens da herança de que se tiver ciência após a partilha."
+    },
+    {
+        id: "SUC28",
+        tema: "Inventário e Partilha",
+        enunciado: "Qual o principal efeito do julgamento da partilha e a expedição do 'Formal de Partilha'?",
+        alternativas: [
+            "A) O processo de inventário é suspenso por um ano.",
+            "B) Os bens voltam para a posse do inventariante.",
+            "C) Dissolve-se a comunhão hereditária e cada herdeiro recebe a propriedade exclusiva dos bens que lhe couberam, permitindo o registro em seu nome.",
+            "D) Os herdeiros passam a responder solidariamente por todas as dívidas do falecido."
+        ],
+        correta: 2,
+        dificuldade: "fácil",
+        justificativa: "A sentença de partilha põe fim ao estado de indivisão do espólio. O Formal de Partilha é o título judicial que materializa essa divisão, permitindo que cada herdeiro registre os bens específicos em seu nome (ex: no Registro de Imóveis).",
+        sourcePages: ["CC/02, Art. 2.023 e CPC/2015"],
+        sourceExcerpt: "Julgada a partilha, fica o direito de cada herdeiro circunscrito aos bens do seu quinhão."
+    },
+
+    // --- SUCESSÃO TESTAMENTÁRIA (Mais questões) ---
+    {
+        id: "SUC29",
+        tema: "Sucessão Testamentária",
+        enunciado: "Sobre o Testamento Cerrado (ou místico), é CORRETO afirmar:",
+        alternativas: [
+            "A) Deve ser escrito pelo tabelião e lido em voz alta.",
+            "B) É escrito e assinado pelo próprio testador, entregue ao tabelião em envelope que será costurado e lacrado com cera (auto de aprovação), mantendo seu conteúdo secreto.",
+            "C) Não precisa de testemunhas para sua validade.",
+            "D) Pode ser aberto pelos herdeiros logo após a morte do testador."
+        ],
+        correta: 1,
+        dificuldade: "médio",
+        justificativa: "O testamento cerrado é escrito pelo testador e seu conteúdo permanece secreto. A validade depende da entrega solene ao tabelião, na presença de duas testemunhas, para que seja lavrado o auto de aprovação e o envelope lacrado. Só o juiz pode abrir.",
+        sourcePages: ["CC/02, Art. 1.868 e seguintes"],
+        sourceExcerpt: "O testamento escrito pelo testador, ou por outra pessoa, a seu rogo, e por aquele assinado, será válido se aprovado pelo tabelião..."
+    },
+    {
+        id: "SUC30",
+        tema: "Sucessão Testamentária",
+        enunciado: "O que é o Codicilo?",
+        alternativas: [
+            "A) Um tipo de testamento público mais barato.",
+            "B) Um testamento inválido por falta de forma.",
+            "C) Um ato de última vontade escrito e datado para disposições de pequeno valor (ex: roupas, joias de pouco valor, despesas de funeral), sem a formalidade de um testamento.",
+            "D) A nomeação do inventariante feita pelo juiz."
+        ],
+        correta: 2,
+        dificuldade: "fácil",
+        justificativa: "O codicilo é uma forma simplificada de disposição de última vontade para assuntos de pouca monta ou de caráter não patrimonial (ex: regras sobre o enterro, esmolas, legado de móveis simples), que dispensa as formalidades solenes do testamento.",
+        sourcePages: ["CC/02, Art. 1.881"],
+        sourceExcerpt: "Toda pessoa capaz de testar poderá, mediante escrito particular seu, datado e assinado, fazer disposições especiais sobre o seu enterro, sobre esmolas de pouca monta a certas e determinadas pessoas, ou, indeterminadamente, aos pobres de certo lugar, assim como legar móveis, roupas ou joias, de pouco valor, de seu uso pessoal."
+    },
+    {
+        id: "SUC31",
+        tema: "Sucessão Testamentária",
+        enunciado: "Um testamento feito sob coação (ameaça grave) ou dolo é:",
+        alternativas: [
+            "A) Válido, mas pode ser revogado.",
+            "B) Nulo de pleno direito.",
+            "C) Anulável, devendo a ação ser proposta no prazo de 4 anos a contar do conhecimento do vício.",
+            "D) Válido se as testemunhas confirmarem a coação."
+        ],
+        correta: 2,
+        dificuldade: "médio",
+        justificativa: "O testamento maculado por vício de vontade (erro, dolo ou coação) é anulável. O prazo decadencial para pleitear a anulação é de 4 anos, contados de quando o interessado teve conhecimento do vício.",
+        sourcePages: ["CC/02, Art. 1.909"],
+        sourceExcerpt: "São anuláveis as disposições testamentárias inquinadas de erro, dolo ou coação. Parágrafo único. Extingue-se em quatro anos o direito de anular a disposição, contados de quando o interessado tiver conhecimento do vício."
+    },
+    {
+        id: "SUC32",
+        tema: "Sucessão Testamentária",
+        enunciado: "Em relação à revogação do testamento, é correto afirmar que:",
+        alternativas: [
+            "A) O testamento é um ato irrevogável.",
+            "B) Um testamento público só pode ser revogado por outro testamento público.",
+            "C) O testamento pode ser revogado a qualquer tempo pelo testador, no todo ou em parte, por outro testamento válido (de qualquer tipo), ou pelo ato de rasgar/inutilizar o testamento cerrado.",
+            "D) A revogação precisa ser justificada judicialmente em vida."
+        ],
+        correta: 2,
+        dificuldade: "fácil",
+        justificativa: "O testamento é um ato essencialmente revogável. O testador pode revogá-lo quantas vezes quiser, total ou parcialmente, fazendo um novo testamento válido (a forma não precisa ser a mesma do anterior).",
+        sourcePages: ["CC/02, Art. 1.969"],
+        sourceExcerpt: "O testamento pode ser revogado pelo mesmo modo e forma como pode ser feito."
+    },
+    {
+        id: "SUC33",
+        tema: "Sucessão Testamentária",
+        enunciado: "O testamenteiro é a pessoa nomeada pelo testador para:",
+        alternativas: [
+            "A) Ser o principal herdeiro da herança.",
+            "B) Cumprir as disposições de última vontade constantes no testamento e fiscalizar sua execução.",
+            "C) Escrever o testamento no lugar do tabelião.",
+            "D) Advogar para os herdeiros no inventário."
+        ],
+        correta: 1,
+        dificuldade: "fácil",
+        justificativa: "O testamenteiro é o executor do testamento. É uma pessoa de confiança do testador, encarregada de fazer cumprir sua vontade e defender a validade do testamento em juízo.",
+        sourcePages: ["CC/02, Art. 1.976 e 1.981"],
+        sourceExcerpt: "O testador pode nomear um ou mais testamenteiros, conjuntos ou separados, para lhe darem cumprimento às disposições de última vontade. / Compete ao testamenteiro... defender a validade do testamento."
+    },
+
+    // --- HERANÇA JACENTE E VACANTE ---
+    {
+        id: "SUC34",
+        tema: "Herança Jacente e Vacante",
+        enunciado: "A herança é considerada 'Jacente' quando:",
+        alternativas: [
+            "A) O falecido deixa muitas dívidas.",
+            "B) Os herdeiros já dividiram os bens.",
+            "C) Falece alguém sem deixar testamento e não há herdeiros conhecidos (nem legítimos, nem testamentários), ficando os bens sem administração temporária.",
+            "D) O Estado já tomou posse definitiva dos bens."
+        ],
+        correta: 2,
+        dificuldade: "fácil",
+        justificativa: "A herança jacente é um estado transitório em que o acervo hereditário fica sem titular conhecido. Ocorre quando alguém morre sem deixar testamento ou herdeiros notórios, sendo necessário nomear um curador para guardar os bens enquanto se busca os sucessores.",
+        sourcePages: ["CC/02, Art. 1.819"],
+        sourceExcerpt: "Falecendo alguém sem deixar testamento nem herdeiro legítimo notoriamente conhecido, os bens da herança, depois de arrecadados, ficarão sob a guarda e administração de um curador..."
+    },
+    {
+        id: "SUC35",
+        tema: "Herança Jacente e Vacante",
+        enunciado: "Quando a herança jacente é declarada 'Vacante' e qual a consequência disso?",
+        alternativas: [
+            "A) Imediatamente após a morte. Os bens vão para leilão.",
+            "B) Após um ano da primeira publicação do edital de chamamento de herdeiros, se ninguém aparecer. Os bens passam a ser de propriedade resolúvel do Município/DF/União.",
+            "C) Após 5 anos da morte. Os bens são doados a instituições de caridade.",
+            "D) Quando o juiz decide, sem prazo fixo."
+        ],
+        correta: 1,
+        dificuldade: "médio",
+        justificativa: "A declaração de vacância ocorre após um ano da publicação do primeiro edital convocando herdeiros, se ninguém habilitar-se. Com a vacância, os bens são transferidos ao ente público (Município/DF) em caráter resolúvel (ainda podem ser reclamados por herdeiros por um tempo).",
+        sourcePages: ["CC/02, Art. 1.820 e CPC"],
+        sourceExcerpt: "Praticadas as diligências de arrecadação e ultimado o inventário, serão expedidos editais... e, decorrido um ano de sua primeira publicação, sem que haja herdeiro habilitado... será a herança declarada vacante."
+    },
+    {
+        id: "SUC36",
+        tema: "Herança Jacente e Vacante",
+        enunciado: "Após a declaração de vacância, qual o prazo para que os herdeiros colaterais (irmãos, tios, sobrinhos, primos) reclamem a herança antes que ela se torne propriedade definitiva do Estado?",
+        alternativas: [
+            "A) Eles não têm prazo, perdem o direito imediatamente com a vacância.",
+            "B) 1 ano.",
+            "C) 5 anos contados da abertura da sucessão (morte).",
+            "D) 10 anos."
+        ],
+        correta: 0,
+        dificuldade: "difícil",
+        justificativa: "Essa é uma pegadinha importante. A declaração de vacância exclui imediatamente os colaterais da sucessão. Apenas herdeiros necessários (descendentes, ascendentes, cônjuge) têm o prazo de 5 anos da morte para reclamar a herança vacante. Se só existiam colaterais e a vacância foi decretada, eles perderam.",
+        sourcePages: ["CC/02, Art. 1.822, Parágrafo único"],
+        sourceExcerpt: "A declaração de vacância da herança não prejudicará os herdeiros que legalmente se habilitarem; mas, decorrido cinco anos da abertura da sucessão, os bens arrecadados passarão ao domínio do Município... Parágrafo único. Os colaterais ficarão excluídos da sucessão depois de declarada a vacância."
+    },
+
+    // --- EXCLUÍDOS DA SUCESSÃO (INDIGNIDADE E DESERDAÇÃO) ---
+    {
+        id: "SUC37",
+        tema: "Excluídos da Sucessão",
+        enunciado: "Qual a diferença fundamental entre Indignidade e Deserdação?",
+        alternativas: [
+            "A) Indignidade aplica-se a herdeiros legítimos, deserdação apenas a testamentários.",
+            "B) A indignidade é uma sanção civil declarada por sentença judicial baseada em casos previstos em lei; a deserdação é um ato de vontade do testador, declarado em testamento, por causas legais específicas, também dependendo de prova judicial posterior.",
+            "C) Não há diferença, são a mesma coisa.",
+            "D) A indignidade é automática, a deserdação depende de juiz."
+        ],
+        correta: 1,
+        dificuldade: "médio",
+        justificativa: "Ambas excluem o herdeiro por atos graves contra o autor da herança. A indignidade decorre da lei e exige ação própria movida pelos interessados. A deserdação é um ato de vontade do testador manifestado em testamento, indicando a causa legal, que deverá ser provada em juízo pelos demais herdeiros após a morte.",
+        sourcePages: ["CC/02, Art. 1.814 (Indignidade) e Art. 1.961 (Deserdação)"],
+        sourceExcerpt: "(Diferenciação doutrinária baseada nos artigos citados)."
+    },
+    {
+        id: "SUC38",
+        tema: "Excluídos da Sucessão",
+        enunciado: "Qual das hipóteses abaixo NÃO é causa legal de exclusão por indignidade (Art. 1.814 do CC)?",
+        alternativas: [
+            "A) Homicídio doloso ou tentativa contra o autor da herança, seu cônjuge/companheiro, ascendente ou descendente.",
+            "B) Acusação caluniosa em juízo contra o autor da herança por crime contra a honra.",
+            "C) Obstaculizar ou impedir violentamente o autor da herança de fazer seu testamento.",
+            "D) Deixar de visitar o autor da herança no hospital quando doente."
+        ],
+        correta: 3,
+        dificuldade: "fácil",
+        justificativa: "As causas de indignidade são taxativas (rol fechado no Art. 1.814): atentado contra a vida, contra a honra (denunciação caluniosa/crime contra honra) e contra a liberdade de testar. Falta de afeto ou visita não gera indignidade legal.",
+        sourcePages: ["CC/02, Art. 1.814"],
+        sourceExcerpt: "São excluídos da sucessão os herdeiros ou legatários: I - que houverem sido autores, co-autores ou partícipes de homicídio doloso, ou tentativa... II - que houverem acusado caluniosamente em juízo o autor da herança... III - que, por violência ou meios fraudulentos, inibirem ou obstarem o autor da herança de dispor livremente de seus bens por ato de última vontade."
+    },
+    {
+        id: "SUC39",
+        tema: "Excluídos da Sucessão",
+        enunciado: "Para que a deserdação seja válida e eficaz, é necessário que:",
+        alternativas: [
+            "A) O testador apenas escreva em um papel qualquer.",
+            "B) O testador declare a causa em testamento válido, e os herdeiros beneficiados provem a veracidade dessa causa em ação judicial após a morte do testador.",
+            "C) O herdeiro deserdado confesse o ato.",
+            "D) O juiz declare a deserdação de ofício."
+        ],
+        correta: 1,
+        dificuldade: "médio",
+        justificativa: "A deserdação exige dois passos: 1) o testador deve manifestar sua vontade em testamento válido, indicando a causa legal (ex: ofensa física); 2) após a morte, os herdeiros a quem a deserdação aproveita devem propor ação judicial e provar que a causa alegada pelo testador realmente ocorreu.",
+        sourcePages: ["CC/02, Art. 1.964 e 1.965"],
+        sourceExcerpt: "Somente com expressa declaração de causa pode a deserdação ser ordenada em testamento. / Ao herdeiro instituído, ou àquele a quem aproveite a deserdação, incumbe provar a veracidade da causa alegada pelo testador."
+    },
+    {
+        id: "SUC40",
+        tema: "Excluídos da Sucessão",
+        enunciado: "O que acontece com a quota hereditária do herdeiro excluído por indignidade?",
+        alternativas: [
+            "A) A quota vai para o Estado.",
+            "B) A quota desaparece.",
+            "C) A sucessão ocorre como se o indigno fosse pré-morto (falecido antes). Seus descendentes podem herdar por representação (se couber).",
+            "D) O indigno recebe a herança, mas não pode vendê-la."
+        ],
+        correta: 2,
+        dificuldade: "médio",
+        justificativa: "A exclusão por indignidade é pessoal. O indigno é tratado como se morto fosse antes da abertura da sucessão. Isso permite que seus descendentes (ex: filhos do indigno) herdem em seu lugar pelo direito de representação, se a sucessão for na linha reta descendente.",
+        sourcePages: ["CC/02, Art. 1.816"],
+        sourceExcerpt: "São pessoais os efeitos da exclusão; os descendentes do herdeiro excluído sucedem, como se ele morto fosse antes da abertura da sucessão."
+    },
+    {
+        id: "SUC41",
+        tema: "Excluídos da Sucessão",
+        enunciado: "Além das causas de indignidade, quais são motivos específicos que permitem a deserdação de descendentes por seus ascendentes (ex: pai deserdar filho)?",
+        alternativas: [
+            "A) Casamento sem aprovação dos pais.",
+            "B) Ofensa física, injúria grave, desamparo do ascendente em alienação mental ou grave enfermidade, e relações ilícitas com a madrasta/padrasto.",
+            "C) Mudar de religião.",
+            "D) Ter dívidas de jogo."
+        ],
+        correta: 1,
+        dificuldade: "difícil",
+        justificativa: "O Código Civil elenca causas específicas para deserdação de descendentes (Art. 1.962) e de ascendentes (Art. 1.963). As principais são: ofensa física, injúria grave, relações ilícitas com cônjuge/companheiro do testador e desamparo em doença grave ou alienação mental.",
+        sourcePages: ["CC/02, Art. 1.962"],
+        sourceExcerpt: "Além das causas mencionadas no art. 1.814, autorizam a deserdação dos descendentes por seus ascendentes: I - ofensa física; II - injúria grave; III - relações ilícitas com a madrasta ou com o padrasto; IV - desamparo do ascendente em alienação mental ou grave enfermidade."
+    },
+
+    // --- REVISÃO GERAL E QUESTÕES AVANÇADAS (42-70) ---
+    {
+        id: "SUC42",
+        tema: "Sucessão Legítima",
+        enunciado: "Em relação à concorrência sucessória do cônjuge com ascendentes do falecido (pais ou avós), qual é a regra sobre a quota do cônjuge?",
+        alternativas: [
+            "A) O cônjuge sempre recebe metade da herança, não importa quantos ascendentes existam.",
+            "B) Se concorrer com os dois pais do falecido (sogros), recebe 1/3. Se concorrer com apenas um dos pais, ou apenas com avós, recebe a metade (1/2) da herança.",
+            "C) O cônjuge não concorre com ascendentes, estes herdam tudo.",
+            "D) O cônjuge só herda se não tiver bens próprios."
+        ],
+        correta: 1,
+        dificuldade: "difícil",
+        justificativa: "A lei protege o cônjuge na concorrência com ascendentes. Se o falecido deixou pai e mãe vivos, a herança divide-se em 3 partes iguais (1/3 para cada). Se deixou só pai ou só mãe, ou apenas avós, o cônjuge tem sua quota garantida em 50% (metade) da herança.",
+        sourcePages: ["CC/02, Art. 1.837"],
+        sourceExcerpt: "Concorrendo com ascendentes em primeiro grau, ao cônjuge tocará um terço da herança; caber-lhe-á a metade desta se houver um só ascendente, ou se maiores forem os graus."
+    },
+    {
+        id: "SUC43",
+        tema: "Teoria Geral",
+        enunciado: "O que é o 'Espólio'?",
+        alternativas: [
+            "A) É o testamento deixado pelo falecido.",
+            "B) É o conjunto de dívidas do falecido.",
+            "C) É a massa patrimonial (bens, direitos e obrigações) deixada pelo falecido, que forma uma universalidade de direito até a partilha, sem personalidade jurídica própria, mas com capacidade processual.",
+            "D) É o imposto sobre a herança."
+        ],
+        correta: 2,
+        dificuldade: "fácil",
+        justificativa: "Espólio é o termo técnico para o conjunto de bens, direitos e deveres do de cujus. É uma universalidade transitória que subsiste da morte até a partilha. Não é pessoa jurídica, mas pode ser parte em processos (representado pelo inventariante).",
+        sourcePages: ["CC/02 e CPC - Doutrina"],
+        sourceExcerpt: "(Conceito doutrinário fundamental de Direito das Sucessões)."
+    },
+    {
+        id: "SUC44",
+        tema: "Sucessão Testamentária",
+        enunciado: "O testamento vital (ou diretivas antecipadas de vontade) é um documento onde a pessoa:",
+        alternativas: [
+            "A) Divide seus bens em vida.",
+            "B) Expressa sua vontade sobre tratamentos médicos que deseja ou não receber caso esteja em estado terminal ou sem capacidade de decidir, não se confundindo com o testamento patrimonial.",
+            "C) Nomeia um tutor para seus filhos.",
+            "D) É o mesmo que eutanásia."
+        ],
+        correta: 1,
+        dificuldade: "médio",
+        justificativa: "Embora use o nome 'testamento', não é um ato sucessório patrimonial. É um documento de bioética onde a pessoa define os limites do suporte terapêutico que aceita receber em situações de fim de vida, válido pelo princípio da autonomia da vontade (Resolução CFM 1.995/2012).",
+        sourcePages: ["Doutrina e Resolução CFM 1.995/2012"],
+        sourceExcerpt: "(Conceito de testamento vital/diretivas antecipadas)."
+    },
+    {
+        id: "SUC45",
+        tema: "Inventário e Partilha",
+        enunciado: "Qual é o imposto estadual que incide sobre a transmissão de bens causa mortis (herança)?",
+        alternativas: [
+            "A) IPTU.",
+            "B) ITBI.",
+            "C) IR (Imposto de Renda).",
+            "D) ITCMD (Imposto sobre Transmissão Causa Mortis e Doação) ou ITCD.",
+        ],
+        correta: 3,
+        dificuldade: "fácil",
+        justificativa: "O ITCMD (ou ITCD, dependendo do estado) é o imposto estadual cujo fato gerador é a transmissão de bens por herança (causa mortis) ou por doação em vida. Deve ser pago durante o processo de inventário para que a partilha seja homologada.",
+        sourcePages: ["Constituição Federal, Art. 155, I"],
+        sourceExcerpt: "Compete aos Estados e ao Distrito Federal instituir impostos sobre: I - transmissão causa mortis e doação, de quaisquer bens ou direitos..."
+    },
+    {
+        id: "SUC46",
+        tema: "Sucessão Legítima",
+        enunciado: "José falece deixando três filhos: A, B e C. O patrimônio líquido é de R$ 300.000. O filho 'A' renuncia formalmente à herança. 'A' tem dois filhos menores (netos de José). Como fica a divisão?",
+        alternativas: [
+            "A) Os filhos de 'A' (netos) herdam a parte dele por representação (R$ 100 mil divididos entre os netos).",
+            "B) A parte de 'A' (R$ 100 mil) acresce à parte dos irmãos 'B' e 'C'. 'B' e 'C' recebem R$ 150 mil cada.",
+            "C) A renúncia é inválida porque prejudica os netos.",
+            "D) A parte de 'A' vai para o Estado."
+        ],
+        correta: 1,
+        dificuldade: "difícil",
+        justificativa: "Na renúncia, o herdeiro é considerado como se nunca tivesse existido. NÃO há direito de representação na renúncia na linha descendente, salvo se o renunciante for o único da classe. Se há outros herdeiros da mesma classe (B e C), a parte do renunciante acresce a eles.",
+        sourcePages: ["CC/02, Art. 1.810 e 1.811"],
+        sourceExcerpt: "Na sucessão legítima, a parte do renunciante acresce à dos outros herdeiros da mesma classe... Ninguém pode suceder, representando herdeiro renunciante."
+    },
+    {
+        id: "SUC47",
+        tema: "Teoria Geral",
+        enunciado: "O que é a 'Capacidade Sucessória Passiva'?",
+        alternativas: [
+            "A) A capacidade de fazer um testamento.",
+            "B) A capacidade do inventariante de administrar os bens.",
+            "C) A aptidão genérica para receber a herança ou legado, existindo no momento da abertura da sucessão.",
+            "D) A capacidade de pagar o imposto de herança."
+        ],
+        correta: 2,
+        dificuldade: "médio",
+        justificativa: "Capacidade sucessória passiva é a legitimidade para suceder, ou seja, a aptidão para ser herdeiro ou legatário. Em regra, legitimam-se a suceder as pessoas nascidas ou já concebidas (nascituro) no momento da morte do autor da herança.",
+        sourcePages: ["CC/02, Art. 1.798"],
+        sourceExcerpt: "Legitimam-se a suceder as pessoas nascidas ou já concebidas no momento da abertura da sucessão."
+    },
+    {
+        id: "SUC48",
+        tema: "Sucessão Testamentária",
+        enunciado: "Um testamento pode beneficiar a 'prole eventual' (filhos que ainda não foram concebidos) de determinada pessoa?",
+        alternativas: [
+            "A) Não, só podem herdar pessoas já nascidas ou concebidas.",
+            "B) Sim, desde que os filhos nasçam em até 10 anos após a morte do testador.",
+            "C) Sim, o testador pode deixar bens para os filhos que 'Fulano' vier a ter, desde que esses filhos sejam concebidos em até 2 anos após a morte do testador. Se não forem, os bens voltam aos herdeiros legítimos.",
+            "D) Sim, sem prazo limite."
+        ],
+        correta: 2,
+        dificuldade: "difícil",
+        justificativa: "O Código Civil permite a disposição testamentária em favor de prole eventual de pessoa designada pelo testador e viva ao abrir-se a sucessão. Se a concepção não ocorrer em 2 anos da abertura da sucessão, a disposição caduca e os bens vão para os herdeiros legítimos.",
+        sourcePages: ["CC/02, Art. 1.799, I e Art. 1.800, § 4º"],
+        sourceExcerpt: "Na sucessão testamentária podem ainda ser chamados a suceder: I - os filhos, ainda não concebidos, de pessoas indicadas pelo testador, desde que vivas estas ao abrir-se a sucessão. ... § 4º Se, decorridos dois anos após a abertura da sucessão, não for concebido o herdeiro esperado, os bens reservados... caberão aos herdeiros legítimos."
+    },
+    {
+        id: "SUC49",
+        tema: "Inventário e Partilha",
+        enunciado: "O que são os 'Bens Reservados' ou 'Meação' no contexto do inventário de pessoa casada?",
+        alternativas: [
+            "A) São bens que o falecido escondeu.",
+            "B) É a parte do patrimônio que não entra na herança, pois já pertence por direito próprio ao cônjuge viúvo em razão do regime de bens do casamento (ex: comunhão universal ou parcial).",
+            "C) São bens reservados para pagar o advogado.",
+            "D) São os bens da 'legítima'."
+        ],
+        correta: 1,
+        dificuldade: "fácil",
+        justificativa: "Antes de se falar em herança, é preciso separar a meação. A meação é a metade dos bens comuns do casal que já pertence ao cônjuge sobrevivente por conta do regime de casamento, e não por causa da morte. A herança é composta apenas pela outra metade (a parte do falecido) e seus bens particulares.",
+        sourcePages: ["Doutrina e Direito de Família"],
+        sourceExcerpt: "(Distinção fundamental entre Meação - Direito de Família - e Herança - Direito das Sucessões)."
+    },
+    {
+        id: "SUC50",
+        tema: "Excluídos da Sucessão",
+        enunciado: "A reabilitação do indigno é possível?",
+        alternativas: [
+            "A) Não, a indignidade é perpétua.",
+            "B) Sim, apenas se o juiz permitir.",
+            "C) Sim, se o autor da herança (o ofendido), em vida, perdoar o indigno de forma expressa em testamento ou em outro ato autêntico (ex: escritura pública).",
+            "D) Sim, se os outros herdeiros concordarem."
+        ],
+        correta: 2,
+        dificuldade: "médio",
+        justificativa: "O Código Civil permite que o ofendido perdoe o indigno em vida. Esse perdão (reabilitação) deve ser expresso e solene (testamento ou escritura pública) para que o indigno recupere sua capacidade sucessória.",
+        sourcePages: ["CC/02, Art. 1.818"],
+        sourceExcerpt: "Aquele que incorreu em atos que determinem a exclusão da herança será admitido a suceder, se o ofendido o tiver expressamente reabilitado em testamento, ou em outro ato autêntico."
+    },
+    {
+        id: "SUC51",
+        tema: "Teoria Geral",
+        enunciado: "A cessão de direitos hereditários é o contrato pelo qual o herdeiro transfere sua quota na herança para outrem. Para que seja válida, ela deve ser feita:",
+        alternativas: [
+            "A) Por contrato verbal com duas testemunhas.",
+            "B) Por instrumento particular.",
+            "C) Por escritura pública, após a abertura da sucessão (morte), e o cedente não pode transferir um bem específico da herança sem autorização judicial.",
+            "D) Antes da morte do autor da herança."
+        ],
+        correta: 2,
+        dificuldade: "médio",
+        justificativa: "A cessão de direitos hereditários exige escritura pública (Art. 1.793). Como a herança é uma universalidade indivisa até a partilha, é ineficaz a cessão de um bem específico sem autorização judicial. E não se pode ceder herança de pessoa viva (pacta corvina).",
+        sourcePages: ["CC/02, Art. 1.793 e §§"],
+        sourceExcerpt: "O direito à sucessão aberta, bem como o quinhão de que disponha o co-herdeiro, pode ser objeto de cessão por escritura pública. ... § 2º É ineficaz a cessão, pelo co-herdeiro, de seu direito hereditário sobre qualquer bem da herança considerado singularmente."
+    },
+    {
+        id: "SUC52",
+        tema: "Sucessão Testamentária",
+        enunciado: "O testamento pode conter disposições não patrimoniais. Qual dos exemplos abaixo é uma disposição válida e comum de caráter não patrimonial?",
+        alternativas: [
+            "A) Reconhecimento de um filho havido fora do casamento.",
+            "B) Venda de um imóvel.",
+            "C) Doação de dinheiro para uma ONG.",
+            "D) Instituição de uma fundação."
+        ],
+        correta: 0,
+        dificuldade: "fácil",
+        justificativa: "O reconhecimento de filho é uma das disposições não patrimoniais mais importantes que podem constar em um testamento e é irrevogável, mesmo que o testamento seja revogado quanto aos bens.",
+        sourcePages: ["CC/02, Art. 1.609, III (Direito de Família)"],
+        sourceExcerpt: "O reconhecimento dos filhos havidos fora do casamento é irrevogável e será feito: ... III - por testamento, ainda que incidentalmente manifestado."
+    },
+    {
+        id: "SUC53",
+        tema: "Inventário e Partilha",
+        enunciado: "No pagamento das dívidas do falecido, qual é o limite da responsabilidade dos herdeiros?",
+        alternativas: [
+            "A) Os herdeiros respondem com seus próprios bens pessoais pelas dívidas do falecido se a herança não for suficiente.",
+            "B) Os herdeiros não respondem por nenhuma dívida, elas morrem com o devedor.",
+            "C) Os herdeiros respondem pelas dívidas do falecido apenas até o limite das forças da herança (o valor dos bens deixados).",
+            "D) Apenas o inventariante responde pelas dívidas."
+        ],
+        correta: 2,
+        dificuldade: "fácil",
+        justificativa: "É o princípio 'intra vires hereditatis'. O patrimônio do herdeiro não se confunde com o do falecido para pagar dívidas deste. A responsabilidade pelo passivo é limitada ao valor do ativo transferido na herança.",
+        sourcePages: ["CC/02, Art. 1.792"],
+        sourceExcerpt: "O herdeiro não responde por encargos superiores às forças da herança..."
+    },
+    {
+        id: "SUC54",
+        tema: "Sucessão Legítima",
+        enunciado: "O 'Direito Real de Habitação' do cônjuge/companheiro sobrevivente consiste em:",
+        alternativas: [
+            "A) Receber metade do valor da casa onde morava.",
+            "B) O direito vitalício de continuar morando gratuitamente no único imóvel residencial da família deixado pelo falecido, independentemente do regime de bens ou de quem sejam os herdeiros proprietários do imóvel.",
+            "C) O direito de alugar a casa e ficar com o dinheiro.",
+            "D) Um direito que só existe se o casal tivesse filhos em comum."
+        ],
+        correta: 1,
+        dificuldade: "médio",
+        justificativa: "O direito real de habitação visa garantir moradia ao viúvo(a). Ele pode continuar residindo no imóvel que era destinado à residência da família, de forma gratuita e vitalícia (enquanto viver), mesmo que o imóvel seja partilhado com outros herdeiros (ex: filhos do primeiro casamento do falecido).",
+        sourcePages: ["CC/02, Art. 1.831 e Lei 9.278/96 (União Estável)"],
+        sourceExcerpt: "Ao cônjuge sobrevivente, qualquer que seja o regime de bens, será assegurado, sem prejuízo da participação que lhe caiba na herança, o direito real de habitação relativamente ao imóvel destinado à residência da família, desde que seja o único daquela natureza a inventariar."
+    },
+    {
+        id: "SUC55",
+        tema: "Sucessão Testamentária",
+        enunciado: "O rompimento do testamento ocorre quando:",
+        alternativas: [
+            "A) O testador rasga o documento.",
+            "B) O testador faz um novo testamento revogando o anterior.",
+            "C) O testador falece deixando herdeiro necessário (descendente, ascendente ou cônjuge) que não existia ou não era conhecido na época em que fez o testamento.",
+            "D) O testamento é anulado por vício."
+        ],
+        correta: 2,
+        dificuldade: "difícil",
+        justificativa: "O rompimento é uma revogação legal presumida (automática). Se alguém faz um testamento pensando não ter herdeiros necessários e, depois, descobre que tem um filho, ou se casa, ou tem um filho após testar, a lei presume que, se soubesse da existência desse herdeiro, não teria testado daquela forma. O testamento é 'rompido' (fica sem efeito) em tudo o que prejudicar a legítima do novo herdeiro.",
+        sourcePages: ["CC/02, Art. 1.973 e 1.974"],
+        sourceExcerpt: "Sobrevindo descendente sucessível ao testador, que não o tinha ou não o conhecia quando testou, rompe-se o testamento em todas as suas disposições, se esse descendente sobreviver ao testador. / Rompe-se também o testamento feito na ignorância de existirem outros herdeiros necessários."
+    },
+    {
+        id: "SUC56",
+        tema: "Teoria Geral",
+        enunciado: "A herança é considerada um bem imóvel para efeitos legais, mesmo que composta apenas de bens móveis (ex: dinheiro, ações). Essa afirmação é:",
+        alternativas: [
+            "A) Verdadeira, por determinação legal, até a partilha.",
+            "B) Falsa, a natureza da herança depende dos bens que a compõem.",
+            "C) Verdadeira apenas se houver pelo menos um imóvel no acervo.",
+            "D) Falsa, herança não é bem, é um direito."
+        ],
+        correta: 0,
+        dificuldade: "médio",
+        justificativa: "Por ficção legal, o direito à sucessão aberta (a herança como um todo) é considerado bem imóvel até que a partilha seja homologada. Isso significa que atos de disposição da herança (como a cessão de direitos) exigem escritura pública e, se o herdeiro for casado, a outorga do cônjuge (dependendo do regime).",
+        sourcePages: ["CC/02, Art. 80, II"],
+        sourceExcerpt: "Consideram-se imóveis para os efeitos legais: ... II - o direito à sucessão aberta."
+    },
+    {
+        id: "SUC57",
+        tema: "Sucessão Testamentária",
+        enunciado: "O que é o 'Fideicomisso'?",
+        alternativas: [
+            "A) Uma cláusula que proíbe a venda do bem.",
+            "B) Uma disposição testamentária onde o testador nomeia um herdeiro (fiduciário) para receber a herança, com a obrigação de transmiti-la a outra pessoa (fideicomissário) após sua morte ou após certo tempo/condição.",
+            "C) A nomeação de um banco para administrar a herança.",
+            "D) O mesmo que testamento cerrado."
+        ],
+        correta: 1,
+        dificuldade: "difícil",
+        justificativa: "O fideicomisso é uma substituição testamentária indireta. O testador institui um primeiro herdeiro (fiduciário) que terá a propriedade resolúvel do bem, devendo passá-lo a um segundo beneficiário (fideicomissário) quando ocorrer determinado evento (geralmente a morte do fiduciário). O CC/02 limitou o fideicomisso: o fideicomissário só pode ser pessoa ainda não concebida na época da morte do testador.",
+        sourcePages: ["CC/02, Art. 1.951"],
+        sourceExcerpt: "Pode o testador instituir herdeiros ou legatários, estabelecendo que, por ocasião de sua morte, a herança ou o legado se transmita ao fiduciário, resolvendo-se o direito deste, por sua morte, a certo tempo ou sob certa condição, em favor de outrem, que se qualifica de fideicomissário."
+    },
+    {
+        id: "SUC58",
+        tema: "Sucessão Legítima",
+        enunciado: "Em que situação os tios herdam do sobrinho?",
+        alternativas: [
+            "A) Sempre, concorrendo com os pais.",
+            "B) Apenas se o sobrinho deixar testamento para eles.",
+            "C) Na sucessão legítima, apenas se o falecido não deixar descendentes, ascendentes, cônjuge/companheiro, nem irmãos ou sobrinhos (filhos de irmãos pré-mortos).",
+            "D) Tios não são herdeiros legítimos."
+        ],
+        correta: 2,
+        dificuldade: "médio",
+        justificativa: "Os tios são colaterais de 3º grau. Na classe dos colaterais, os mais próximos excluem os mais remotos. A ordem é: 1º Irmãos (2º grau), 2º Sobrinhos (3º grau - preferem aos tios), 3º Tios (3º grau), 4º Primos/Tios-avós/Sobrinhos-netos (4º grau). Logo, tios só herdam na falta de irmãos e sobrinhos.",
+        sourcePages: ["CC/02, Art. 1.840 e 1.843"],
+        sourceExcerpt: "Na classe dos colaterais, os mais próximos excluem os mais remotos... Na falta de irmãos, herdarão os filhos destes e, não os havendo, os tios."
+    },
+    {
+        id: "SUC59",
+        tema: "Inventário e Partilha",
+        enunciado: "O 'Arrolamento Sumário' é um rito simplificado de inventário judicial. Quando ele é cabível?",
+        alternativas: [
+            "A) Apenas para bens de valor inferior a R$ 10.000.",
+            "B) Quando todos os herdeiros forem maiores e capazes e estiverem de acordo com a partilha, independentemente do valor dos bens, ou quando o valor total for igual ou inferior a 1.000 salários mínimos (Arrolamento Comum).",
+            "C) Sempre que houver testamento.",
+            "D) Quando há litígio entre os herdeiros."
+        ],
+        correta: 1,
+        dificuldade: "médio",
+        justificativa: "O CPC prevê duas formas de arrolamento. O sumário (Art. 659) é para partes capazes e concordes, sem limite de valor (é a via judicial amigável, alternativa ao cartório). O comum (Art. 664) é para acervos até 1.000 salários mínimos, mesmo que haja incapazes ou testamento (com algumas ressalvas práticas). A alternativa B agrupa os requisitos principais das formas simplificadas.",
+        sourcePages: ["CPC/2015, Art. 659 e 664"],
+        sourceExcerpt: "A partilha amigável, celebrada entre partes capazes, nos termos da lei, será homologada de plano pelo juiz... (Arrolamento Sumário) / Quando o valor dos bens do espólio for igual ou inferior a 1.000 (mil) salários-mínimos, o inventário processar-se-á na forma de arrolamento... (Arrolamento Comum)"
+    },
+    {
+        id: "SUC60",
+        tema: "Teoria Geral",
+        enunciado: "Qual lei rege a sucessão em caso de conflito de leis no espaço (ex: estrangeiro que morre no Brasil deixando bens aqui e no exterior)?",
+        alternativas: [
+            "A) Sempre a lei brasileira.",
+            "B) A lei do lugar onde estão situados os bens.",
+            "C) A lei do país da nacionalidade do falecido.",
+            "D) A lei do último domicílio do falecido (em regra), mas aplica-se a lei brasileira aos bens situados no Brasil se ela for mais favorável ao cônjuge ou filhos brasileiros.",
+        ],
+        correta: 3,
+        dificuldade: "difícil",
+        justificativa: "A regra geral da LINDB (Lei de Introdução às Normas do Direito Brasileiro) é que a sucessão é regida pela lei do último domicílio do de cujus. Contudo, a Constituição Federal (Art. 5º, XXXI) e a própria LINDB estabelecem uma exceção importante: a sucessão de bens de estrangeiros situados no Brasil será regulada pela lei brasileira em benefício do cônjuge ou dos filhos brasileiros, sempre que não lhes seja mais favorável a lei pessoal do de cujus.",
+        sourcePages: ["LINDB, Art. 10 e CF/88, Art. 5º, XXXI"],
+        sourceExcerpt: "A sucessão por morte ou por ausência obedece à lei do país em que domiciliado o defunto. ... A sucessão de bens de estrangeiros, situados no País, será regulada pela lei brasileira em benefício do cônjuge ou dos filhos brasileiros, quando não lhes seja mais favorável a lei pessoal do de cujus."
+    },
+    {
+        id: "SUC61",
+        tema: "Sucessão Legítima",
+        enunciado: "Em uma sucessão onde concorrem o cônjuge sobrevivente (casado em comunhão parcial, com bens particulares do falecido) e 4 filhos comuns do casal. Qual será a quota mínima garantida ao cônjuge?",
+        alternativas: [
+            "A) O cônjuge recebe a mesma parte que cada filho (1/5 da herança para cada).",
+            "B) O cônjuge tem garantida, no mínimo, a quarta parte (1/4) da herança, e o restante (3/4) é dividido entre os 4 filhos.",
+            "C) O cônjuge recebe metade, os filhos a outra metade.",
+            "D) O cônjuge só tem direito à meação, não herda nada.",
+        ],
+        correta: 1,
+        dificuldade: "difícil",
+        justificativa: "Quando o cônjuge concorre com descendentes que são *todos* seus filhos também (filhos comuns), a lei lhe garante uma reserva mínima de 1/4 (25%) da herança. Se houver 3 filhos ou menos, a divisão é por cabeça (partes iguais). Se houver 4 filhos ou mais, o cônjuge pega 1/4 e o resto é dividido entre os filhos.",
+        sourcePages: ["CC/02, Art. 1.832"],
+        sourceExcerpt: "Em concorrência com os descendentes... caberá ao cônjuge quinhão igual ao dos que sucederem por cabeça, não podendo a sua quota ser inferior à quarta parte da herança, se for ascendente dos herdeiros com que concorrer."
+    },
+    {
+        id: "SUC62",
+        tema: "Sucessão Testamentária",
+        enunciado: "O legado de 'coisa alheia' (deixar em testamento um bem que não lhe pertence) é:",
+        alternativas: [
+            "A) Válido, devendo os herdeiros comprar a coisa para entregar ao legatário.",
+            "B) Ineficaz/Nulo. Ninguém pode dispor de bem que não é seu.",
+            "C) Válido se o dono da coisa concordar.",
+            "D) Transforma-se em legado em dinheiro automaticamente.",
+        ],
+        correta: 1,
+        dificuldade: "médio",
+        justificativa: "A regra é que o legado de coisa alheia é ineficaz. O testador só pode legar o que é seu no momento da morte. Há exceções complexas (ex: se o testador ordenar ao herdeiro que entregue bem próprio a terceiro para receber a herança - sublegado), mas a regra geral é a ineficácia.",
+        sourcePages: ["CC/02, Art. 1.912"],
+        sourceExcerpt: "É ineficaz o legado de coisa certa que não pertença ao testador no momento da abertura da sucessão."
+    },
+    {
+        id: "SUC63",
+        tema: "Inventário e Partilha",
+        enunciado: "O que é o 'Alvará Judicial' em matéria sucessória?",
+        alternativas: [
+            "A) A autorização para o inventariante viajar.",
+            "B) Um procedimento simplificado, que dispensa o inventário completo, usado para levantar pequenos valores monetários deixados pelo falecido (ex: saldo de FGTS, PIS/PASEP, restituição de IR, saldos bancários baixos) quando não há outros bens a inventariar.",
+            "C) O documento final que encerra o inventário.",
+            "D) Uma ordem de prisão para herdeiro sonegador.",
+        ],
+        correta: 1,
+        dificuldade: "fácil",
+        justificativa: "A Lei 6.858/80 permite que valores monetários de pequena monta (saldos trabalhistas, FGTS, contas bancárias até certo limite) sejam levantados pelos dependentes previdenciários ou sucessores através de simples alvará judicial, sem a necessidade de abrir um processo de inventário completo, desde que não existam outros bens.",
+        sourcePages: ["Lei 6.858/80 e CPC"],
+        sourceExcerpt: "(Conceito prático e legal do Alvará Judicial para levantamento de valores)."
+    },
+    {
+        id: "SUC64",
+        tema: "Sucessão Legítima",
+        enunciado: "Se o falecido tiver filhos e também netos (filhos de um filho que ainda está vivo), quem herda?",
+        alternativas: [
+            "A) Todos herdam juntos, dividindo igualmente.",
+            "B) Apenas os filhos herdam. Os netos são excluídos porque o pai deles (filho do falecido) está vivo e é parente mais próximo.",
+            "C) Herdam metade os filhos, metade os netos.",
+            "D) Os netos herdam por representação do pai vivo.",
+        ],
+        correta: 1,
+        dificuldade: "fácil",
+        justificativa: "Na sucessão legítima, rege a regra de que 'o parente mais próximo exclui o mais remoto' dentro da mesma classe. Os filhos (1º grau) excluem os netos (2º grau), a não ser que o filho seja pré-morto (caso em que haveria representação) ou indigno/renunciante (regras próprias). Estando o filho vivo e apto a herdar, ele recebe tudo, e seus próprios filhos (netos do falecido) nada recebem.",
+        sourcePages: ["CC/02, Princípios da Sucessão Legítima"],
+        sourceExcerpt: "(Regra geral de exclusão pelo grau mais próximo na mesma classe)."
+    },
+    {
+        id: "SUC65",
+        tema: "Excluídos da Sucessão",
+        enunciado: "A sentença que declara a indignidade tem efeito:",
+        alternativas: [
+            "A) 'Ex nunc' (a partir da sentença para a frente).",
+            "B) 'Ex tunc' (retroage à data da morte do autor da herança), devendo o indigno devolver os frutos e rendimentos que porventura tenha recebido dos bens hereditários.",
+            "C) Apenas moral, sem efeitos patrimoniais.",
+            "D) Depende da vontade do juiz.",
+        ],
+        correta: 1,
+        dificuldade: "difícil",
+        justificativa: "A sentença declaratória de indignidade tem efeitos retroativos (ex tunc) à data da abertura da sucessão. O indigno é considerado como se nunca tivesse sido herdeiro, devendo restituir os bens e os frutos/rendimentos auferidos desde a morte do 'de cujus'.",
+        sourcePages: ["CC/02, Art. 1.817 e Doutrina"],
+        sourceExcerpt: "São válidas as alienações onerosas de bens hereditários a terceiros de boa-fé, e os atos de administração legalmente praticados pelo herdeiro, antes da sentença de exclusão; mas aos herdeiros subsiste, quando prejudicados, o direito de demandar-lhe perdas e danos. Parágrafo único. O excluído da sucessão é obrigado a restituir os frutos e rendimentos que dos bens da herança houver percebido..."
+    },
+    {
+        id: "SUC66",
+        tema: "Sucessão Testamentária",
+        enunciado: "A redução das disposições testamentárias ocorre quando:",
+        alternativas: [
+            "A) O testador deixa muitas dívidas.",
+            "B) O testador dispôs em testamento de mais do que a sua parte disponível (mais de 50%), invadindo a legítima dos herdeiros necessários. As quotas testamentárias e legados são reduzidos proporcionalmente até respeitar a legítima.",
+            "C) Os herdeiros decidem reduzir o valor da herança para pagar menos imposto.",
+            "D) O juiz acha que o testamento é injusto.",
+        ],
+        correta: 1,
+        dificuldade: "médio",
+        justificativa: "A legítima (50% do patrimônio para herdeiros necessários) é inviolável. Se o testador ultrapassar sua parte disponível (os outros 50%), as disposições testamentárias que excederem esse limite deverão ser reduzidas judicialmente, na ordem prevista em lei (primeiro as heranças, depois os legados), para recompor a legítima.",
+        sourcePages: ["CC/02, Art. 1.967"],
+        sourceExcerpt: "As disposições que excederem a parte disponível reduzir-se-ão aos limites dela, de conformidade com o disposto nos parágrafos seguintes."
+    },
+    {
+        id: "SUC67",
+        tema: "Inventário e Partilha",
+        enunciado: "Em um inventário, há um único imóvel que não comporta divisão cômoda (ex: uma casa pequena para 5 herdeiros). Se os herdeiros não entrarem em acordo sobre quem fica com o bem indenizando os outros, ou sobre a venda amigável, o que o juiz determinará?",
+        alternativas: [
+            "A) Que a casa fique fechada para sempre.",
+            "B) Que o imóvel seja doado ao Município.",
+            "C) A venda judicial do imóvel em leilão público (alienação judicial) para divisão do dinheiro apurado entre os herdeiros na proporção de seus quinhões.",
+            "D) Sorteio do imóvel entre os herdeiros.",
+        ],
+        correta: 2,
+        dificuldade: "médio",
+        justificativa: "Bens indivisíveis, não havendo acordo para adjudicação a um herdeiro (com reposição em dinheiro aos demais), devem ser vendidos judicialmente (leilão/praça), repartindo-se o preço obtido entre os condôminos (herdeiros) segundo suas quotas.",
+        sourcePages: ["CC/02, Art. 2.019 e CPC"],
+        sourceExcerpt: "Os bens insuscetíveis de divisão cômoda, que não couberem na meação do cônjuge sobrevivente ou no quinhão de um só herdeiro, serão vendidos judicialmente, partilhando-se o valor apurado, salvo se houver acordo para serem adjudicados a todos."
+    },
+    {
+        id: "SUC68",
+        tema: "Teoria Geral",
+        enunciado: "O que significa dizer que a herança é uma 'universalidade de direito'?",
+        alternativas: [
+            "A) Que ela vale em todo o universo.",
+            "B) Que é um complexo unitário de relações jurídicas (ativo e passivo) que a lei trata como se fosse uma coisa só, um todo indivisível, até o momento da partilha.",
+            "C) Que todos têm direito a ela.",
+            "D) Que ela só contém direitos, nunca deveres.",
+        ],
+        correta: 1,
+        dificuldade: "fácil",
+        justificativa: "Conceito fundamental. A herança não é um conjunto de bens soltos. É uma massa única, um patrimônio autônomo criado pela lei (universalidade de direito) que agrega todos os bens, direitos e também as dívidas do falecido. Até a partilha, ela é indivisível e pertence a todos os herdeiros em condomínio (todos são donos de uma fração ideal do todo).",
+        sourcePages: ["CC/02, Art. 91 e 1.791"],
+        sourceExcerpt: "Constitui universalidade de direito o complexo de relações jurídicas, de uma pessoa, dotadas de valor econômico. / A herança defere-se como um todo unitário, ainda que vários sejam os herdeiros. Parágrafo único. Até a partilha, o direito dos co-herdeiros, quanto à propriedade e posse da herança, será indivisível..."
+    },
+    {
+        id: "SUC69",
+        tema: "Sucessão Testamentária",
+        enunciado: "A substituição vulgar ou ordinária no testamento ocorre quando:",
+        alternativas: [
+            "A) O testador troca de testamento toda semana.",
+            "B) O testador nomeia um substituto para o caso de o herdeiro ou legatário original não querer (renunciar) ou não poder (pré-morte, indignidade) aceitar a herança/legado.",
+            "C) O juiz substitui o testamenteiro.",
+            "D) É o mesmo que fideicomisso.",
+        ],
+        correta: 1,
+        dificuldade: "fácil",
+        justificativa: "A substituição vulgar é um mecanismo simples de prevenção. O testador diz: 'Deixo minha casa para João. Se João não puder ou não quiser receber (morrer antes, renunciar), deixo para Maria'. Maria é a substituta vulgar de João.",
+        sourcePages: ["CC/02, Art. 1.947"],
+        sourceExcerpt: "O testador pode substituir outra pessoa ao herdeiro ou ao legatário nomeado, para o caso de um ou outro não querer ou não poder aceitar a herança ou o legado, presumindo-se que a substituição foi determinada para as duas alternativas, ainda que o testador só a uma se refira."
+    },
+    {
+        id: "SUC70",
+        tema: "Revisão Geral",
+        enunciado: "João, viúvo, falece deixando R$ 500 mil. Ele tem dois filhos, Pedro e Paulo. Em seu testamento, João deixa R$ 300 mil para seu amigo Carlos. Esse testamento é válido quanto ao valor estipulado?",
+        alternativas: [
+            "A) Sim, a vontade do testador é soberana.",
+            "B) Não, o testamento é totalmente nulo.",
+            "C) Não, a disposição deverá ser reduzida. João só podia dispor de R$ 250 mil (50% do patrimônio - parte disponível). Os R$ 50 mil excedentes devem ser devolvidos à legítima dos filhos Pedro e Paulo.",
+            "D) Sim, pois os filhos já têm a legítima garantida nos R$ 200 mil restantes.",
+        ],
+        correta: 2,
+        dificuldade: "difícil",
+        justificativa: "Questão prática de cálculo da legítima e redução. Patrimônio total = 500 mil. Herdeiros necessários = 2 filhos. Legítima (50%) = 250 mil. Parte Disponível (50%) = 250 mil. João testou R$ 300 mil para Carlos. Ele invadiu a legítima em R$ 50 mil (300 - 250). A disposição testamentária é válida, mas deverá ser reduzida ao limite da parte disponível. Carlos receberá R$ 250 mil, e os filhos dividirão a legítima de R$ 250 mil (R$ 125 mil para cada).",
+        sourcePages: ["CC/02, Arts. 1.789, 1.846 e 1.967"],
+        sourceExcerpt: "(Aplicação prática das regras de cálculo da legítima e redução das disposições testamentárias que excedem a parte disponível)."
+    }
+];
+
+// --- LÓGICA DO QUIZ (Mantida idêntica ao modelo original) ---
+
+let currentQuestionIndex = 0;
+let userAnswers = {}; 
+let bookmarks = new Set();
+let shuffledQuestions = [];
+
+const screenStart = document.getElementById('startScreen');
+const screenQuiz = document.getElementById('quizScreen');
+const screenResult = document.getElementById('resultScreen');
+const progressBar = document.getElementById('progressBar');
+const topStats = document.getElementById('topStats');
+
+// Referência ao banco de dados atualizado
+const QUESTIONS = QUESTIONS_DB;
+
+function startQuiz() {
+    const diffFilter = document.getElementById('filterDifficulty').value;
+    const searchFilter = document.getElementById('filterSearch').value.toLowerCase();
+    
+    let filtered = QUESTIONS.filter(q => {
+        const matchDiff = diffFilter === 'all' || q.dificuldade === diffFilter;
+        const matchSearch = !searchFilter || 
+                            q.enunciado.toLowerCase().includes(searchFilter) || 
+                            q.tema.toLowerCase().includes(searchFilter);
+        return matchDiff && matchSearch;
+    });
+
+    if (filtered.length === 0) {
+        alert("Nenhuma questão encontrada com esses filtros.");
+        return;
+    }
+
+    const shuffleQ = document.getElementById('shuffleQuestions').checked;
+    if (shuffleQ) {
+        shuffledQuestions = filtered.sort(() => Math.random() - 0.5);
+    } else {
+        shuffledQuestions = filtered;
+    }
+
+    currentQuestionIndex = 0;
+    userAnswers = {};
+    document.getElementById('totalQuestionsCount').innerText = filtered.length;
+    
+    screenStart.classList.remove('active');
+    screenQuiz.classList.add('active');
+    topStats.style.display = 'flex';
+    
+    loadQuestion();
+}
+
+function loadQuestion() {
+    const q = shuffledQuestions[currentQuestionIndex];
+    const total = shuffledQuestions.length;
+
+    document.getElementById('qCount').innerText = `${currentQuestionIndex + 1}/${total}`;
+    updateProgress();
+    
+    document.getElementById('qId').innerText = q.id;
+    const badgeDiff = document.getElementById('qDifficulty');
+    badgeDiff.innerText = q.dificuldade;
+    badgeDiff.className = `badge ${q.dificuldade}`; 
+    
+    document.getElementById('qTheme').innerText = q.tema;
+    document.getElementById('qText').innerText = q.enunciado;
+    
+    const btnBook = document.getElementById('bookmarkBtn');
+    btnBook.className = bookmarks.has(q.id) ? 'bookmark-btn active' : 'bookmark-btn';
+    btnBook.innerText = bookmarks.has(q.id) ? '★' : '☆';
+
+    const container = document.getElementById('optionsContainer');
+    container.innerHTML = '';
+
+    const shuffleOpt = document.getElementById('shuffleOptions').checked;
+    let optionsMap = q.alternativas.map((text, index) => ({ text, originalIndex: index }));
+    
+    if (shuffleOpt) {
+        optionsMap.sort(() => Math.random() - 0.5);
+    }
+
+    const prefixes = ["A) ", "B) ", "C) ", "D) ", "E) "];
+
+    optionsMap.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn';
+        // Remove prefixos existentes se houver na string original para não duplicar
+        const cleanText = opt.text.replace(/^[A-Z]\)\s*/, '');
+        btn.innerText = prefixes[idx] + cleanText;
+        btn.dataset.originalIndex = opt.originalIndex;
+        btn.onclick = () => selectAnswer(opt.originalIndex, btn, q);
+        container.appendChild(btn);
+    });
+
+    document.getElementById('feedbackArea').classList.remove('visible');
+    document.getElementById('nextBtn').disabled = true;
+}
+
+function selectAnswer(selectedIndex, btnElement, questionObj) {
+    const container = document.getElementById('optionsContainer');
+    const buttons = container.getElementsByClassName('option-btn');
+    for (let btn of buttons) { btn.disabled = true; }
+
+    const isCorrect = selectedIndex === questionObj.correta;
+    
+    if (isCorrect) {
+        btnElement.classList.add('correct');
+    } else {
+        btnElement.classList.add('wrong');
+        for (let btn of buttons) {
+            if (parseInt(btn.dataset.originalIndex) === questionObj.correta) {
+                btn.classList.add('correct');
+            }
+        }
+    }
+
+    userAnswers[questionObj.id] = isCorrect;
+    updateScoreDisplay();
+
+    const fbArea = document.getElementById('feedbackArea');
+    document.getElementById('feedbackText').innerText = questionObj.justificativa;
+    // Verifica se é array ou string única para a fonte
+    const sourceText = Array.isArray(questionObj.sourcePages) ? questionObj.sourcePages.join(', ') : questionObj.sourcePages;
+    document.getElementById('feedbackSource').innerText = `Fonte: ${sourceText} - "${questionObj.sourceExcerpt}"`;
+    fbArea.classList.add('visible');
+
+    document.getElementById('nextBtn').disabled = false;
+}
+
+function nextQuestion() {
+    if (currentQuestionIndex < shuffledQuestions.length - 1) {
+        currentQuestionIndex++;
+        loadQuestion();
+    } else {
+        finishQuiz();
+    }
+}
+
+function updateProgress() {
+    const pct = ((currentQuestionIndex) / shuffledQuestions.length) * 100;
+    progressBar.style.width = `${pct}%`;
+}
+
+function updateScoreDisplay() {
+    const corrects = Object.values(userAnswers).filter(v => v).length;
+    document.getElementById('scoreDisplay').innerText = corrects;
+}
+
+function toggleBookmark() {
+    const q = shuffledQuestions[currentQuestionIndex];
+    if (bookmarks.has(q.id)) {
+        bookmarks.delete(q.id);
+    } else {
+        bookmarks.add(q.id);
+    }
+    const btn = document.getElementById('bookmarkBtn');
+    btn.innerText = bookmarks.has(q.id) ? '★' : '☆';
+    btn.classList.toggle('active');
+}
+
+function quitQuiz() {
+    if (confirm("Deseja encerrar a revisão agora?")) {
+        finishQuiz();
+    }
+}
+
+function finishQuiz() {
+    screenQuiz.classList.remove('active');
+    screenResult.classList.add('active');
+    topStats.style.display = 'none';
+
+    const total = shuffledQuestions.length;
+    const correct = Object.values(userAnswers).filter(v => v).length;
+    const percentage = total === 0 ? 0 : Math.round((correct / total) * 100);
+
+    document.getElementById('finalScore').innerText = `${percentage}%`;
+    document.getElementById('resCorrect').innerText = correct;
+    document.getElementById('resWrong').innerText = total - correct; 
+    document.getElementById('resBookmarked').innerText = bookmarks.size;
+}
+
+function generatePerformanceReport() {
+    const themeStats = {};
+    
+    shuffledQuestions.forEach(q => {
+        if (!themeStats[q.tema]) {
+            themeStats[q.tema] = { total: 0, correct: 0 };
+        }
+        themeStats[q.tema].total++;
+        if (userAnswers[q.id] === true) {
+            themeStats[q.tema].correct++;
+        }
+    });
+
+    const now = new Date().toLocaleDateString('pt-BR') + ' às ' + new Date().toLocaleTimeString('pt-BR');
+    
+    let htmlContent = `
+    <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+    <head>
+        <meta charset="utf-8">
+        <title>Relatório - Direito das Sucessões</title>
+        <style>
+            body { font-family: 'Segoe UI', Arial, sans-serif; padding: 40px; color: #333; }
+            h1 { color: #2c3e50; border-bottom: 2px solid #2c3e50; padding-bottom: 10px; }
+            h2 { color: #34495e; margin-top: 30px; }
+            table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+            th { background-color: #f5f5f5; text-align: left; padding: 12px; border-bottom: 2px solid #ddd; }
+            td { padding: 12px; border-bottom: 1px solid #eee; }
+            .bar-container { width: 100%; background-color: #e0e0e0; height: 20px; border-radius: 4px; overflow: hidden; }
+            .bar-fill { height: 100%; background-color: #27ae60; text-align: center; color: white; font-size: 10px; line-height: 20px; }
+            .bar-low { background-color: #c0392b; }
+            .bar-med { background-color: #d35400; }
+            .summary-box { background: #eceff1; padding: 15px; border-radius: 8px; margin-bottom: 20px; border: 1px solid #cfd8dc; }
+        </style>
+    </head>
+    <body>
+        <h1>Relatório de Desempenho: Direito das Sucessões</h1>
+        <p><strong>Data:</strong> ${now}</p>
+        
+        <div class="summary-box">
+            <h3>Resumo Geral</h3>
+            <p><strong>Total de Questões:</strong> ${shuffledQuestions.length}</p>
+            <p><strong>Acertos:</strong> ${document.getElementById('resCorrect').innerText}</p>
+            <p><strong>Aproveitamento:</strong> ${document.getElementById('finalScore').innerText}</p>
+        </div>
+
+        <h2>Desempenho por Tema</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th width="30%">Tópico</th>
+                    <th width="50%">Gráfico</th>
+                    <th width="20%">Acertos</th>
+                </tr>
+            </thead>
+            <tbody>
+    `;
+
+    for (const [theme, data] of Object.entries(themeStats)) {
+        const pct = Math.round((data.correct / data.total) * 100);
+        let colorClass = 'bar-fill';
+        if (pct < 50) colorClass += ' bar-low';
+        else if (pct < 70) colorClass += ' bar-med';
+
+        htmlContent += `
+            <tr>
+                <td><strong>${theme}</strong></td>
+                <td>
+                    <div class="bar-container">
+                        <div class="${colorClass}" style="width: ${pct}%">${pct}%</div>
+                    </div>
+                </td>
+                <td>${data.correct} / ${data.total}</td>
+            </tr>
+        `;
+    }
+
+    htmlContent += `</tbody></table>
+    <div style="margin-top: 50px; color: #888; font-size: 12px; text-align: center;">Gerado pelo Sistema de Quiz de Direito Civil</div>
+    </body></html>`;
+
+    const reportWindow = window.open('', '_blank');
+    reportWindow.document.write(htmlContent);
+    reportWindow.document.close();
+}
+
+window.onload = () => {
+    document.getElementById('totalQuestionsCount').innerText = QUESTIONS.length;
+};
+</script>
+</body>
+</html>
